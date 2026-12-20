@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="page.title">In 3D tại TP.HCM | Sen3D</title>
+  <meta name="description" content="Sen3D nhận in FDM mô hình đồ án và mẫu thử tại TP.HCM. Gửi file để được tư vấn và báo giá." data-i18n-content="page.description">
+  <meta property="og:title" content="In 3D tại TP.HCM | Sen3D" data-i18n-content="page.title">
+  <meta property="og:description" content="In mô hình đồ án, chi tiết cơ khí và mẫu thử theo file tại TP.HCM." data-i18n-content="page.ogDescription">
+  <meta property="og:type" content="website">
+  <script>
+    (() => {
+      let theme = 'system';
+      try {
+        const saved = localStorage.getItem('sen3d-theme');
+        if (['light', 'dark', 'system'].includes(saved)) theme = saved;
+      } catch (error) {
+        console.warn('Sen3D could not read the saved theme preference.', error);
+      }
+      document.documentElement.dataset.theme = theme;
+      let language = 'vi';
+      try {
+        const saved = localStorage.getItem('sen3d-language');
+        if (['vi', 'en'].includes(saved)) language = saved;
+        else if ((navigator.language || '').toLowerCase().startsWith('en')) language = 'en';
+      } catch (error) {
+        console.warn('Sen3D could not read the saved language preference.', error);
+        if ((navigator.language || '').toLowerCase().startsWith('en')) language = 'en';
+      }
+      document.documentElement.dataset.language = language;
+      document.documentElement.lang = language;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Tektur:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- TODO: Điền thông tin LocalBusiness trước khi đưa lên mạng. -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Sen3D","address":"[CẦN ĐIỀN: địa chỉ xưởng]","telephone":"[CẦN ĐIỀN: số điện thoại]","email":"[CẦN ĐIỀN: email]","areaServed":"Thành phố Hồ Chí Minh"}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="#top" aria-label="Sen3D, về đầu trang" data-i18n-aria-label="brand.home">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33C7 29 10 18 20 8c10 10 13 21 0 25Zm0 0C9 22 7 15 9 10c7 3 11 9 11 23Zm0 0c11-11 13-18 11-23-7 3-11 9-11 23Z"/></svg>
+        <b>Sen3D</b>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" data-i18n="menu.toggle">Menu</button>
+      <nav class="site-nav" id="nav">
+        <div class="header-controls">
+          <div class="theme-switch" role="group" aria-label="Chọn giao diện" data-i18n-aria-label="theme.group">
+            <button type="button" data-theme-choice="light" aria-pressed="false" data-i18n="theme.light">Sáng</button><button type="button" data-theme-choice="dark" aria-pressed="false" data-i18n="theme.dark">Tối</button><button type="button" data-theme-choice="system" aria-pressed="false" data-i18n="theme.system">Hệ thống</button>
+          </div>
+          <div class="language-switch" role="group" aria-label="Chọn ngôn ngữ" data-i18n-aria-label="language.group">
+            <button type="button" data-language-choice="vi" aria-pressed="false" aria-label="Tiếng Việt" data-i18n-aria-label="language.vietnamese">VI</button><button type="button" data-language-choice="en" aria-pressed="false" aria-label="English" data-i18n-aria-label="language.english">EN</button>
+          </div>
+        </div>
+        <a href="#dich-vu" data-i18n="nav.services">Dịch vụ</a>
+        <a href="#sinh-vien" data-i18n="nav.students">Sinh viên</a>
+        <a href="#vat-lieu" data-i18n="nav.materials">Vật liệu</a>
+        <a href="#quy-trinh" data-i18n="nav.process">Quy trình</a>
+        <a href="#chuan-bi" data-i18n="nav.prep">Chuẩn bị file</a>
+        <a href="phu-kien.html" data-i18n="shop.navLink">Phụ kiện</a>
+        <a href="#lien-he" data-i18n="nav.contact">Liên hệ</a>
+        <a class="button button-small" href="#lien-he" data-i18n="cta.quote">Gửi file báo giá</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner container">
+        <div class="hero-copy">
+          <p class="location" data-i18n="hero.location">Xưởng in 3D tại TP.HCM</p>
+          <h1 id="hero-title" data-i18n="hero.title">In 3D cho đồ án, mẫu thử</h1>
+          <p class="lead" data-i18n="hero.lead">Gửi file, chọn vật liệu, nhận báo giá từ xưởng tại TP.HCM.</p>
+          <div class="actions">
+            <a class="button" href="#lien-he" data-i18n="cta.quote">Gửi file báo giá</a>
+            <a class="button secondary" href="#" data-todo="[CẦN ĐIỀN: link Zalo]" data-todo-en="[TO FILL: Zalo link]" data-i18n="cta.zalo">Nhắn Zalo</a>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <img src="assets/a-section-of-an-architectural-model-on-durham-1920.jpg" alt="Mô hình kiến trúc thu nhỏ trong ảnh tham khảo" data-i18n-alt="hero.imageAlt" width="1920" height="1440" fetchpriority="high">
+          <figcaption data-i18n="hero.caption">Mô hình tham khảo; ảnh này không phải sản phẩm Sen3D.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="dich-vu" class="section container">
+      <div class="section-heading">
+        <h2 data-i18n="services.title">Dịch vụ in 3D</h2>
+        <p data-i18n="services.intro">In FDM theo file cho mô hình đồ án, kiến trúc, sa bàn và chi tiết cơ khí.</p>
+      </div>
+      <ul class="service-list">
+        <li class="service-row">
+          <h3 data-i18n="services.fileTitle">In 3D theo file</h3>
+          <p data-i18n="services.fileBody">In FDM theo file của bạn, với máy kín phù hợp nhiều loại vật liệu.</p>
+        </li>
+        <li class="service-row">
+          <h3 data-i18n="services.modelTitle">Mô hình đồ án</h3>
+          <p data-i18n="services.modelBody">Mô hình kiến trúc, sa bàn, chi tiết cơ khí và đồ án tốt nghiệp.</p>
+        </li>
+        <li class="service-row">
+          <h3 data-i18n="services.fileHelpTitle">Chuẩn bị, sửa file</h3>
+          <div>
+            <p data-i18n="services.fileHelpBody">Có thể hỗ trợ kiểm tra và chuẩn bị file trước khi in.</p>
+            <small><span data-i18n="services.fileHelpCost">Mức hỗ trợ và chi phí:</span> <span class="todo" data-i18n="todo.fileHelpCost">[CẦN ĐIỀN: phạm vi hỗ trợ và chi phí sửa file]</span></small>
+          </div>
+        </li>
+      </ul>
+      <p class="callout" data-i18n="services.resin">Dịch vụ in resin hiện được thực hiện qua xưởng đối tác.</p>
+    </section>
+
+    <section id="sinh-vien" class="section student-section">
+      <div class="student-inner container">
+        <div class="student-copy">
+          <h2 data-i18n="students.title">Đồ án thành hình, từng bước một</h2>
+          <p data-i18n="students.software">Có thể xuất file từ SketchUp, Revit, Rhino, SolidWorks hoặc Fusion 360. Kiểm tra đơn vị và kích thước trước khi gửi.</p>
+          <p data-i18n="students.deadline">Đang sát hạn? Gửi file sớm để xem xét. Thời gian in phụ thuộc kích thước và cấu tạo mẫu.</p>
+          <p><span class="todo" data-i18n="todo.rush">[CẦN ĐIỀN: có nhận đơn gấp không]</span></p>
+        </div>
+        <aside class="student-note">
+          <strong data-i18n="students.tipTitle">Mẹo nhỏ</strong>
+          <p data-i18n="students.tipBody">Mô hình lớn có thể chia thành nhiều phần để dễ in và lắp ráp. Ghi rõ hạn cần nhận khi gửi yêu cầu.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="vat-lieu" class="section container">
+      <div class="section-heading">
+        <h2 data-i18n="materials.title">Vật liệu in FDM</h2>
+        <p data-i18n="materials.intro">Chọn vật liệu theo độ cứng, độ dẻo và mục đích sử dụng của mẫu.</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="materials.name">Vật liệu</th>
+              <th scope="col" data-i18n="materials.features">Đặc điểm chung</th>
+              <th scope="col" data-i18n="materials.use">Thường dùng cho</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">PLA</th>
+              <td data-label="Đặc điểm chung" data-label-i18n="materials.features" data-i18n="materials.plaFeatures">Dễ in, cứng; chịu nhiệt kém hơn một số vật liệu khác.</td>
+              <td data-label="Thường dùng cho" data-label-i18n="materials.use" data-i18n="materials.plaUse">Mô hình, đồ án, mẫu trưng bày.</td>
+            </tr>
+            <tr>
+              <th scope="row">PETG</th>
+              <td data-label="Đặc điểm chung" data-label-i18n="materials.features" data-i18n="materials.petgFeatures">Dẻo dai hơn PLA, kháng ẩm tốt; có thể kéo sợi khi in.</td>
+              <td data-label="Thường dùng cho" data-label-i18n="materials.use" data-i18n="materials.petgUse">Chi tiết cần độ bền và sử dụng thường ngày.</td>
+            </tr>
+            <tr>
+              <th scope="row">TPU</th>
+              <td data-label="Đặc điểm chung" data-label-i18n="materials.features" data-i18n="materials.tpuFeatures">Mềm, đàn hồi; cần thiết kế phù hợp.</td>
+              <td data-label="Thường dùng cho" data-label-i18n="materials.use" data-i18n="materials.tpuUse">Chi tiết linh hoạt, đệm hoặc vỏ mềm.</td>
+            </tr>
+            <tr>
+              <th scope="row">ABS/ASA</th>
+              <td data-label="Đặc điểm chung" data-label-i18n="materials.features" data-i18n="materials.absFeatures">Bền và chịu nhiệt tốt hơn PLA; cần kiểm soát điều kiện in.</td>
+              <td data-label="Thường dùng cho" data-label-i18n="materials.use" data-i18n="materials.absUse">Chi tiết chức năng, mẫu thử kỹ thuật.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" data-i18n="materials.resin">Resin: in qua xưởng đối tác.</p>
+    </section>
+
+    <section class="section shop-promo">
+      <div class="section-heading container">
+        <div>
+          <h2 data-i18n="shop.homeTitle">Phụ kiện in 3D</h2>
+          <p data-i18n="shop.homeIntro">Sợi nhựa, linh kiện và dụng cụ hỗ trợ cho người tự in tại nhà và sinh viên.</p>
+        </div>
+        <a class="button" href="phu-kien.html" data-i18n="shop.homeCta">Xem phụ kiện</a>
+      </div>
+    </section>
+
+    <section class="section quote-band">
+      <div class="section-heading container">
+        <div>
+          <h2 data-i18n="pricing.title">Báo giá theo file thực tế</h2>
+          <p data-i18n="pricing.body">Chi phí phụ thuộc khối lượng nhựa (gam), thời gian in và vật liệu. Gửi file cùng kích thước, số lượng và hạn cần để Sen3D xem xét báo giá.</p>
+          <p data-i18n="pricing.deposit">Chốt đơn cần đặt cọc 50%.</p>
+        </div>
+        <a class="button" href="#lien-he" data-i18n="cta.quote">Gửi file báo giá</a>
+      </div>
+    </section>
+
+    <section id="quy-trinh" class="section container">
+      <div class="section-heading">
+        <h2 data-i18n="process.title">Quy trình 4 bước</h2>
+        <p data-i18n="process.intro">Từ file mô hình đến khâu nhận hàng, thống nhất yêu cầu trước khi in.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <b data-i18n="process.send">Gửi file</b>
+          <p data-i18n="process.sendBody">Đính kèm mô hình và mô tả yêu cầu.</p>
+        </li>
+        <li>
+          <b data-i18n="process.quote">Nhận báo giá</b>
+          <p><span data-i18n="process.responseTime">Thời gian phản hồi:</span> <span class="todo" data-i18n="todo.responseTime">[CẦN ĐIỀN: thời gian phản hồi báo giá]</span></p>
+        </li>
+        <li>
+          <b data-i18n="process.print">Đặt cọc 50% và in</b>
+          <p data-i18n="process.printBody">Thống nhất vật liệu, số lượng và yêu cầu trước khi in.</p>
+        </li>
+        <li>
+          <b data-i18n="process.delivery">Nhận hàng</b>
+          <p><span data-i18n="process.deliveryMethod">Hình thức giao/nhận:</span> <span class="todo" data-i18n="todo.delivery">[CẦN ĐIỀN: hình thức giao/nhận]</span></p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section work-section">
+      <div class="container">
+        <h2 data-i18n="work.title">Mô hình Sen3D nhận in</h2>
+        <ul class="work-list">
+          <li data-i18n="work.architecture">Mô hình kiến trúc</li>
+          <li data-i18n="work.diorama">Sa bàn</li>
+          <li data-i18n="work.mechanical">Chi tiết cơ khí</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="chuan-bi" class="section container">
+      <div class="section-heading">
+        <h2 data-i18n="prep.title">Chuẩn bị file 3D</h2>
+        <p data-i18n="prep.intro">Gửi mô hình ở định dạng phù hợp, kèm đơn vị, kích thước và số lượng.</p>
+      </div>
+      <ul class="prep-list">
+        <li class="prep-row">
+          <h3 data-i18n="prep.format">Định dạng</h3>
+          <p data-i18n="prep.formatBody">STL, 3MF, STEP, OBJ. Có thể xuất từ SketchUp, Revit, Rhino, SolidWorks hoặc Fusion 360.</p>
+        </li>
+        <li class="prep-row">
+          <h3 data-i18n="prep.units">Đơn vị &amp; kích thước</h3>
+          <p><span data-i18n="prep.wall">Ưu tiên đơn vị mm. Độ dày thành tối thiểu:</span> <span class="todo" data-i18n="todo.wall">[CẦN ĐIỀN: độ dày thành tối thiểu theo máy]</span></p>
+        </li>
+        <li class="prep-row">
+          <h3 data-i18n="prep.large">Mô hình lớn</h3>
+          <p><span data-i18n="prep.volume">Kích thước tối đa một lần in:</span> <span class="todo" data-i18n="todo.volume">[CẦN ĐIỀN: khổ in máy]</span> <span data-i18n="prep.split">Mô hình lớn có thể cân nhắc chia phần.</span></p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section container">
+      <div class="section-heading">
+        <h2 data-i18n="faq.title">Câu hỏi thường gặp</h2>
+        <p data-i18n="faq.intro">Thông tin cần biết trước khi gửi mô hình.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary data-i18n="faq.priceQuestion">Giá in được tính thế nào?</summary>
+          <p data-i18n="faq.priceAnswer">Giá phụ thuộc khối lượng nhựa, thời gian in và vật liệu. Gửi file để được báo giá.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.noFileQuestion">Chưa có file 3D thì sao?</summary>
+          <p data-i18n="faq.noFileAnswer">Sen3D có thể hỗ trợ chuẩn bị hoặc sửa file; phạm vi và chi phí cần trao đổi trước.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.resinQuestion">Có in resin không?</summary>
+          <p data-i18n="faq.resinAnswer">Thực hiện qua xưởng đối tác.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.formatsQuestion">Nhận file định dạng nào?</summary>
+          <p data-i18n="faq.formatsAnswer">STL, 3MF, STEP và OBJ.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.invoiceQuestion">Có xuất hóa đơn không?</summary>
+          <p><span class="todo" data-i18n="todo.invoice">[CẦN ĐIỀN: chính sách xuất hóa đơn]</span></p>
+        </details>
+        <details>
+          <summary data-i18n="faq.visitQuestion">Có thể đến xưởng không?</summary>
+          <p><span data-i18n="faq.visitAnswer">Xưởng tại nhà ở TP.HCM; vui lòng hẹn trước khi đến. Địa chỉ:</span> <span class="todo" data-i18n="todo.address">[CẦN ĐIỀN: địa chỉ xưởng, khớp Google Maps]</span></p>
+        </details>
+      </div>
+    </section>
+
+    <section id="lien-he" class="section container">
+      <div class="section-heading">
+        <h2 data-i18n="contact.title">Gửi file để nhận báo giá</h2>
+        <p data-i18n="contact.intro">Cho Sen3D biết yêu cầu, vật liệu, số lượng và hạn cần nhận.</p>
+      </div>
+      <div class="contact-grid">
+        <form id="quote-form" action="" method="post" novalidate>
+          <div class="form-grid">
+            <label class="field"><span data-i18n="form.name">Họ tên</span><span class="required" data-i18n="form.required">Bắt buộc</span><input name="name" required aria-required="true" autocomplete="name"></label>
+            <label class="field"><span data-i18n="form.phone">Số điện thoại/Zalo</span><span class="required" data-i18n="form.required">Bắt buộc</span><input name="phone" required aria-required="true" autocomplete="tel"></label>
+            <label class="field"><span data-i18n="form.email">Email (không bắt buộc)</span><input name="email" type="email" autocomplete="email"></label>
+            <label class="field"><span data-i18n="form.organization">Trường/công ty (không bắt buộc)</span><input name="organization"></label>
+            <label class="field full"><span data-i18n="form.description">Mô tả yêu cầu</span><span class="required" data-i18n="form.required">Bắt buộc</span><textarea name="description" required aria-required="true" rows="4"></textarea></label>
+            <label class="field"><span data-i18n="form.material">Vật liệu mong muốn</span>
+              <select name="material">
+                <option value="" data-i18n="form.materialUnknown">Chưa xác định</option>
+                <option>PLA</option>
+                <option>PETG</option>
+                <option>TPU</option>
+                <option>ABS/ASA</option>
+                <option data-i18n="form.resin">Resin (qua xưởng đối tác)</option>
+              </select>
+            </label>
+            <label class="field"><span data-i18n="form.quantity">Số lượng</span><span class="required" data-i18n="form.required">Bắt buộc</span><input name="quantity" required aria-required="true" inputmode="numeric"></label>
+            <label class="field"><span data-i18n="form.deadline">Hạn cần</span><input name="deadline" type="date"></label>
+            <label class="field"><span data-i18n="form.file">File mô hình</span>
+              <input name="file" type="file" accept=".stl,.3mf,.step,.stp,.obj">
+              <small><span data-i18n="form.maxFileSize">Dung lượng tối đa:</span> <span class="todo" data-i18n="todo.maxFileSize">[CẦN ĐIỀN: dung lượng tối đa]</span></small>
+            </label>
+            <label class="check full"><input type="checkbox" required aria-required="true"><span><span data-i18n="form.consentOrders">Tôi đồng ý với</span> <a href="#chinh-sach-don" data-i18n="form.orderPolicy">chính sách nhận đơn</a>. <span class="required" data-i18n="form.required">Bắt buộc</span></span></label>
+            <label class="check full"><input type="checkbox" required aria-required="true"><span><span data-i18n="form.consentPrivacy">Tôi đồng ý xử lý dữ liệu cá nhân để Sen3D liên hệ báo giá.</span> <span class="required" data-i18n="form.required">Bắt buộc</span></span></label>
+          </div>
+          <button class="button" type="submit" data-i18n="form.submit">Gửi yêu cầu</button>
+          <p id="form-message" role="status" aria-live="polite"></p>
+          <p class="contact-note"><span data-i18n="form.notConnected">Biểu mẫu chưa được kết nối. Vui lòng gửi file qua Zalo</span> <span class="todo" data-i18n="todo.zalo">[CẦN ĐIỀN: link Zalo]</span>.</p>
+        </form>
+
+        <aside class="contact-info">
+          <h3 data-i18n="contact.workshop">Thông tin xưởng</h3>
+          <p><span data-i18n="contact.address">Địa chỉ:</span> <span class="todo" data-i18n="todo.address">[CẦN ĐIỀN: địa chỉ xưởng, khớp Google Maps]</span></p>
+          <p><span data-i18n="contact.phone">Điện thoại:</span> <span class="todo" data-i18n="todo.phone">[CẦN ĐIỀN: số điện thoại]</span></p>
+          <p><span data-i18n="contact.email">Email:</span> <span class="todo" data-i18n="todo.email">[CẦN ĐIỀN: email]</span></p>
+          <p><span data-i18n="contact.hours">Giờ mở cửa:</span> <span class="todo" data-i18n="todo.hours">[CẦN ĐIỀN: giờ mở cửa]</span></p>
+          <p data-i18n="contact.appointment">Xưởng tại nhà; vui lòng hẹn trước khi đến.</p>
+          <div class="map-placeholder"><span data-i18n="contact.map">Bản đồ Sen3D</span>
+            <small><span class="todo" data-i18n="todo.map">[CẦN ĐIỀN: vị trí bản đồ]</span></small>
+          </div>
+          <p><span data-i18n="contact.zalo">Zalo:</span> <span class="todo" data-i18n="todo.zalo">[CẦN ĐIỀN: link Zalo]</span></p>
+          <p><span data-i18n="contact.facebook">Facebook:</span> <span class="todo" data-i18n="todo.facebook">[CẦN ĐIỀN: link Facebook]</span></p>
+          <p><span data-i18n="contact.tiktok">TikTok:</span> <span class="todo" data-i18n="todo.tiktok">[CẦN ĐIỀN: link TikTok]</span></p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="chinh-sach-don" class="section policy">
+      <div class="container">
+        <h2 data-i18n="policy.title">Chính sách nhận đơn</h2>
+        <p data-i18n="policy.body">Sen3D không nhận in vũ khí hoặc linh kiện vũ khí, cũng như mô hình vi phạm bản quyền hoặc nhãn hiệu.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid container">
+      <div>
+        <a class="brand" href="#top"><b>Sen3D</b></a>
+        <p><span class="todo" data-i18n="todo.company">[CẦN ĐIỀN: tên công ty đăng ký]</span><br><span data-i18n="footer.businessId">Mã số doanh nghiệp:</span> <span class="todo" data-i18n="todo.businessId">[CẦN ĐIỀN: mã số doanh nghiệp]</span></p>
+      </div>
+      <div class="footer-links">
+        <div><a href="phu-kien.html" data-i18n="shop.navLink">Phụ kiện</a></div>
+        <div><a href="#" data-todo="[CẦN ĐIỀN: link Chính sách bảo mật]" data-todo-en="[TO FILL: Privacy Policy link]" data-i18n="footer.privacy">Chính sách bảo mật</a><small data-i18n="footer.legalDraft">Phòng Pháp chế soạn</small></div>
+        <div><a href="#" data-todo="[CẦN ĐIỀN: link Điều khoản]" data-todo-en="[TO FILL: Terms link]" data-i18n="footer.terms">Điều khoản</a><small data-i18n="footer.legalDraft">Phòng Pháp chế soạn</small></div>
+      </div>
+      <div>
+        <div class="footer-social">
+          <a href="#" data-todo="[CẦN ĐIỀN: link Facebook]" data-todo-en="[TO FILL: Facebook link]">Facebook</a>
+          <a href="#" data-todo="[CẦN ĐIỀN: link TikTok]" data-todo-en="[TO FILL: TikTok link]">TikTok</a>
+        </div>
+        <p data-i18n="footer.copyright">© Sen3D, TP.HCM</p>
+      </div>
+      <p class="photo-credit" data-credits><span data-i18n="footer.photoCredit">Ảnh minh họa:</span> <a href="https://commons.wikimedia.org/wiki/File:A_section_of_an_architectural_model_on_Durham.jpg" target="_blank" rel="noopener noreferrer">Robert-brook</a> (CC0, Wikimedia Commons).</p>
+    </div>
+  </footer>
+  <!-- TODO: GA4 -->
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="shop.pageTitle">Phụ kiện in 3D tại TP.HCM | Sen3D</title>
+  <meta name="description" content="Phụ kiện in 3D cho người tự in tại nhà và sinh viên ở TP.HCM. Xem danh mục và liên hệ Sen3D qua Zalo." data-i18n-content="shop.pageDescription">
+  <meta property="og:title" content="Phụ kiện in 3D tại TP.HCM | Sen3D" data-i18n-content="shop.pageTitle">
+  <meta property="og:description" content="Sợi nhựa, linh kiện máy in, dụng cụ hoàn thiện và phụ kiện bảo quản sợi cho in 3D." data-i18n-content="shop.ogDescription">
+  <meta property="og:type" content="website">
+  <script>
+    (() => {
+      let theme = 'system';
+      try {
+        const saved = localStorage.getItem('sen3d-theme');
+        if (['light', 'dark', 'system'].includes(saved)) theme = saved;
+      } catch (error) {
+        console.warn('Sen3D could not read the saved theme preference.', error);
+      }
+      document.documentElement.dataset.theme = theme;
+      let language = 'vi';
+      try {
+        const saved = localStorage.getItem('sen3d-language');
+        if (['vi', 'en'].includes(saved)) language = saved;
+        else if ((navigator.language || '').toLowerCase().startsWith('en')) language = 'en';
+      } catch (error) {
+        console.warn('Sen3D could not read the saved language preference.', error);
+        if ((navigator.language || '').toLowerCase().startsWith('en')) language = 'en';
+      }
+      document.documentElement.dataset.language = language;
+      document.documentElement.lang = language;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Tektur:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="index.html#top" aria-label="Sen3D, về đầu trang" data-i18n-aria-label="brand.home">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33C7 29 10 18 20 8c10 10 13 21 0 25Zm0 0C9 22 7 15 9 10c7 3 11 9 11 23Zm0 0c11-11 13-18 11-23-7 3-11 9-11 23Z"/></svg>
+        <b data-i18n="shop.brandName">Sen3D</b>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" data-i18n="menu.toggle">Menu</button>
+      <nav class="site-nav" id="nav">
+        <div class="header-controls">
+          <div class="theme-switch" role="group" aria-label="Chọn giao diện" data-i18n-aria-label="theme.group">
+            <button type="button" data-theme-choice="light" aria-pressed="false" data-i18n="theme.light">Sáng</button><button type="button" data-theme-choice="dark" aria-pressed="false" data-i18n="theme.dark">Tối</button><button type="button" data-theme-choice="system" aria-pressed="false" data-i18n="theme.system">Hệ thống</button>
+          </div>
+          <div class="language-switch" role="group" aria-label="Chọn ngôn ngữ" data-i18n-aria-label="language.group">
+            <button type="button" data-language-choice="vi" aria-pressed="false" aria-label="Tiếng Việt" data-i18n-aria-label="language.vietnamese">VI</button><button type="button" data-language-choice="en" aria-pressed="false" aria-label="English" data-i18n-aria-label="language.english">EN</button>
+          </div>
+        </div>
+        <a href="index.html#dich-vu" data-i18n="nav.services">Dịch vụ</a>
+        <a href="index.html#sinh-vien" data-i18n="nav.students">Sinh viên</a>
+        <a href="index.html#vat-lieu" data-i18n="nav.materials">Vật liệu</a>
+        <a href="index.html#quy-trinh" data-i18n="nav.process">Quy trình</a>
+        <a href="index.html#chuan-bi" data-i18n="nav.prep">Chuẩn bị file</a>
+        <a href="phu-kien.html" aria-current="page" data-i18n="shop.navLink">Phụ kiện</a>
+        <a href="index.html#lien-he" data-i18n="nav.contact">Liên hệ</a>
+        <a class="button button-small" href="index.html#lien-he" data-i18n="cta.quote">Gửi file báo giá</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shop-hero" aria-labelledby="shop-title">
+      <div class="hero-inner container">
+        <div class="hero-copy">
+          <h1 id="shop-title" data-i18n="shop.heroTitle">Phụ kiện in 3D tại TP.HCM</h1>
+          <p class="lead" data-i18n="shop.heroLead">Phụ kiện thiết yếu cho người tự in tại nhà và sinh viên.</p>
+          <div class="actions">
+            <a class="button" href="#" data-todo="[CẦN ĐIỀN: link Zalo]" data-todo-en="[TO FILL: Zalo link]" data-i18n="shop.heroCta">Hỏi hàng qua Zalo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="shop-products-title">
+      <div class="shop-filters">
+        <div class="shop-filter-list" role="group" aria-label="Lọc sản phẩm theo danh mục" data-i18n-aria-label="shop.filtersLabel">
+          <button class="shop-filter" type="button" data-filter="all" aria-pressed="true" data-i18n="shop.filterAll">Tất cả</button>
+          <button class="shop-filter" type="button" data-filter="filament" aria-pressed="false" data-i18n="shop.filterFilament">Sợi nhựa</button>
+          <button class="shop-filter" type="button" data-filter="nozzle" aria-pressed="false" data-i18n="shop.filterNozzle">Đầu phun &amp; linh kiện</button>
+          <button class="shop-filter" type="button" data-filter="bed" aria-pressed="false" data-i18n="shop.filterBed">Bàn in</button>
+          <button class="shop-filter" type="button" data-filter="tools" aria-pressed="false" data-i18n="shop.filterTools">Dụng cụ hoàn thiện</button>
+          <button class="shop-filter" type="button" data-filter="storage" aria-pressed="false" data-i18n="shop.filterStorage">Bảo quản sợi</button>
+        </div>
+        <label class="field shop-search">
+          <span data-i18n="shop.searchLabel">Tìm theo tên sản phẩm</span>
+          <input type="search" data-product-search aria-label="Tìm theo tên sản phẩm" data-i18n-aria-label="shop.searchLabel">
+        </label>
+      </div>
+
+      <h2 id="shop-products-title" class="visually-hidden" data-i18n="shop.productsLabel">Danh sách phụ kiện</h2>
+      <div class="shop-product-grid" aria-label="Danh sách phụ kiện" data-i18n-aria-label="shop.productsLabel">
+        <article class="shop-product" data-category="filament">
+          <div class="shop-product-art"><img src="assets/phu-kien/soi-nhua/soi-pla.jpg" alt="Cuộn sợi nhựa PLA màu xanh" data-i18n-alt="shop.img.pla" loading="lazy" decoding="async" width="1152" height="864"></div>
+          <p class="shop-product-category" data-i18n="shop.categoryFilament">Sợi nhựa</p>
+          <h3 data-i18n="shop.product.plaName">Sợi PLA 1.75 mm, cuộn 1 kg</h3>
+          <p class="shop-product-description" data-i18n="shop.product.plaDescription">Sợi nhựa phổ biến cho mô hình, đồ án và mẫu trưng bày.</p>
+          <div class="shop-product-details">
+            <p><span data-i18n="shop.priceLabel">Giá:</span> <span class="todo" data-i18n="shop.todoPrice">[CẦN ĐIỀN: giá]</span></p>
+            <p><span data-i18n="shop.stockLabel">Tình trạng:</span> <span class="todo" data-i18n="shop.todoStock">[CẦN ĐIỀN: còn hàng?]</span></p>
+          </div>
+          <a class="button button-small" href="#" data-todo="[CẦN ĐIỀN: link Zalo]" data-todo-en="[TO FILL: Zalo link]" data-i18n="shop.orderCta">Đặt qua Zalo</a>
+        </article>
+        <article class="shop-product" data-category="filament">
+          <div class="shop-product-art"><img src="assets/phu-kien/soi-nhua/soi-petg.jpg" alt="Cuộn sợi nhựa PETG trong mờ" data-i18n-alt="shop.img.petg" loading="lazy" decoding="async" width="1152" height="864"></div>
+          <p class="shop-product-category" data-i18n="shop.categoryFilament">Sợi nhựa</p>
+          <h3 data-i18n="shop.product.petgName">Sợi PETG 1.75 mm</h3>
+          <p class="shop-product-description" data-i18n="shop.product.petgDescription">Vật liệu dẻo dai, phù hợp với chi tiết cần độ bền sử dụng.</p>
+          <div class="shop-product-details">
+            <p><span data-i18n="shop.priceLabel">Giá:</span> <span class="todo" data-i18n="shop.todoPrice">[CẦN ĐIỀN: giá]</span></p>
+            <p><span data-i18n="shop.stockLabel">Tình trạng:</span> <span class="todo" data-i18n="shop.todoStock">[CẦN ĐIỀN: còn hàng?]</span></p>
+          </div>
+          <a class="button button-small" href="#" data-todo="[CẦN ĐIỀN: link Zalo]" data-todo-en="[TO FILL: Zalo link]" data-i18n="shop.orderCta">Đặt qua Zalo</a>
+        </article>
+        <article class="shop-product" data-category="filament">
+          <div class="shop-product-art"><img src="assets/phu-kien/soi-nhua/soi-tpu.jpg" alt="Cuộn sợi nhựa TPU màu đen" data-i18n-alt="shop.img.tpu" loading="lazy" decoding="async" width="1152" height="864"></div>
+          <p class="shop-product-category" data-i18n="shop.categoryFilament">Sợi nhựa</p>
+          <h3 data-i18n="shop.product.tpuName">Sợi TPU 1.75 mm</h3>
+          <p class="shop-product-description" data-i18n="shop.product.tpuDescription">Sợi đàn hồi dùng cho các chi tiết mềm và linh hoạt.</p>
+          <div class="shop-product-details">
+            <p><span data-i18n="shop.priceLabel">Giá:</span> <span class="todo" data-i18n="shop.todoPrice">[CẦN ĐIỀN: giá]</span></p>
+            <p><span data-i18n="shop.stockLabel">Tình trạng:</span> <span class="todo" data-i18n="shop.todoStock">[CẦN ĐIỀN: còn hàng?]</span></p>
+          </div>
+          <a class="button button-small" href="#" data-todo="[CẦN ĐIỀN: link Zalo]" data-todo-en="[TO FILL: Zalo link]" data-i18n="shop.orderCta">Đặt qua Zalo</a>
+        </article>
+        <article class="shop-product" data-category="nozzle">
+          <div class="shop-product-art"><img src="assets/phu-kien/dau-phun/dau-phun-dong-0-4.jpg" alt="Đầu phun máy in 3D bằng đồng thau" data-i18n-alt="shop.img.brassNozzle" loading="lazy" decoding="async" width="1152" height="864"></div>
+          <p class="shop-product-category" data-i18n="shop.categoryNozzle">Đầu phun &amp; linh kiện</p>
+          <h3 data-i18n="shop.product.brassNozzleName">Đầu phun đồng thau 0.4 mm</h3>
+          <p class="shop-product-description" data-i18n="shop.product.brassNozzleDescription">Đầu phun cỡ phổ biến cho các bản in thông dụng.</p>
+          <div class="shop-product-details">
+            <p><span data-i18n="shop.priceLabel">Giá:</span> <span class="todo" data-i18n="shop.todoPrice">[CẦN ĐIỀN: giá]</span></p>
+            <p><span data-i18n="shop.stockLabel">Tình trạng:</span> <span class="todo" data-i18n="shop.todoStock">[CẦN ĐIỀN: còn hàng?]</span></p>
+          </div>
+          <a class="button button-small" href="#" data-todo="[CẦN ĐIỀN: link Zalo]" data-todo-en="[TO FILL: Zalo link]" data-i18n="shop.orderCta">Đặt qua Zalo</a>
+        </article>
+        <article class="shop-product" data-category="nozzle">
+          <div class="shop-product-art"><img src="assets/phu-kien/dau-phun/bo-dau-phun.jpg" alt="Bộ đầu phun máy in 3D nhiều kích cỡ" data-i18n-alt="shop.img.nozzleSet" loading="lazy" decoding="async" width="1152" height="864"></div>
+          <p class="shop-product-category" data-i18n="shop.categoryNozzle">Đầu phun &amp; linh kiện</p>
+          <h3 data-i18n="shop.product.nozzleSetName">Bộ đầu phun nhiều cỡ</h3>
+          <p class="shop-product-description" data-i18n="shop.product.nozzleSetDescription">Các cỡ đầu phun để lựa chọn theo độ chi tiết và tốc độ in.</p>
+          <div class="shop-product-details">
+            <p><span data-i18n="shop.priceLabel">Giá:</span> <span class="todo" data-i18n="shop.todoPrice">[CẦN ĐIỀN: giá]</span></p>
+            <p><span data-i18n="shop.stockLabel">Tình trạng:</span> <span class="todo" data-i18n="shop.todoStock">[CẦN ĐIỀN: còn hàng?]</span></p>
+          </div>
+          <a class="button button-small" href="#" data-todo="[CẦN ĐIỀN: link Zalo]" data-todo-en="[TO FILL: Zalo link]" data-i18n="shop.orderCta">Đặt qua Zalo</a>
+        </article>
+        <article class="shop-product" data-category="bed">
+          <div class="shop-product-art"><img src="assets/phu-kien/ban-in/tam-pei-tu-tinh.svg" alt="Hình minh họa tấm in PEI từ tính" data-i18n-alt="shop.img.pei" loading="lazy" decoding="async" width="800" height="600"></div>
+          <p class="shop-product-category" data-i18n="shop.categoryBed">Bàn in</p>
+          <h3 data-i18n="shop.product.peiName">Tấm in PEI từ tính</h3>
+          <p class="shop-product-description" data-i18n="shop.product.peiDescription">Bề mặt bàn in tháo rời, hỗ trợ lấy mẫu sau khi nguội.</p>
+          <div class="shop-product-details">
+            <p><span data-i18n="shop.priceLabel">Giá:</span> <span class="todo" data-i18n="shop.todoPrice">[CẦN ĐIỀN: giá]</span></p>
+            <p><span data-i18n="shop.stockLabel">Tình trạng:</span> <span class="todo" data-i18n="shop.todoStock">[CẦN ĐIỀN: còn hàng?]</span></p>
+          </div>
+          <a class="button button-small" href="#" data-todo="[CẦN ĐIỀN: link Zalo]" data-todo-en="[TO FILL: Zalo link]" data-i18n="shop.orderCta">Đặt qua Zalo</a>
+        </article>
+        <article class="shop-product" data-category="bed">
+          <div class="shop-product-art"><img src="assets/phu-kien/ban-in/keo-dan-ban-in.jpg" alt="Keo dán dùng trên bàn in 3D" data-i18n-alt="shop.img.adhesive" loading="lazy" decoding="async" width="1152" height="864"></div>
+          <p class="shop-product-category" data-i18n="shop.categoryBed">Bàn in</p>
+          <h3 data-i18n="shop.product.adhesiveName">Keo dán bàn in</h3>
+          <p class="shop-product-description" data-i18n="shop.product.adhesiveDescription">Lớp hỗ trợ bám dính cho một số bề mặt bàn in.</p>
+          <div class="shop-product-details">
+            <p><span data-i18n="shop.priceLabel">Giá:</span> <span class="todo" data-i18n="shop.todoPrice">[CẦN ĐIỀN: giá]</span></p>
+            <p><span data-i18n="shop.stockLabel">Tình trạng:</span> <span class="todo" data-i18n="shop.todoStock">[CẦN ĐIỀN: còn hàng?]</span></p>
+          </div>
+          <a class="button button-small" href="#" data-todo="[CẦN ĐIỀN: link Zalo]" data-todo-en="[TO FILL: Zalo link]" data-i18n="shop.orderCta">Đặt qua Zalo</a>
+        </article>
+        <article class="shop-product" data-category="tools">
+          <div class="shop-product-art"><img src="assets/phu-kien/dung-cu/dao-cao-ban-in.jpg" alt="Dao cạo dùng để gỡ mẫu khỏi bàn in 3D" data-i18n-alt="shop.img.scraper" loading="lazy" decoding="async" width="1152" height="864"></div>
+          <p class="shop-product-category" data-i18n="shop.categoryTools">Dụng cụ hoàn thiện</p>
+          <h3 data-i18n="shop.product.scraperName">Dao cạo bàn in</h3>
+          <p class="shop-product-description" data-i18n="shop.product.scraperDescription">Dụng cụ hỗ trợ gỡ mẫu in khỏi bề mặt bàn.</p>
+          <div class="shop-product-details">
+            <p><span data-i18n="shop.priceLabel">Giá:</span> <span class="todo" data-i18n="shop.todoPrice">[CẦN ĐIỀN: giá]</span></p>
+            <p><span data-i18n="shop.stockLabel">Tình trạng:</span> <span class="todo" data-i18n="shop.todoStock">[CẦN ĐIỀN: còn hàng?]</span></p>
+          </div>
+          <a class="button button-small" href="#" data-todo="[CẦN ĐIỀN: link Zalo]" data-todo-en="[TO FILL: Zalo link]" data-i18n="shop.orderCta">Đặt qua Zalo</a>
+        </article>
+        <article class="shop-product" data-category="tools">
+          <div class="shop-product-art"><img src="assets/phu-kien/dung-cu/dao-got-ba-via.jpg" alt="Bộ dụng cụ dao gọt ba-via cho sản phẩm in 3D" data-i18n-alt="shop.img.deburring" loading="lazy" decoding="async" width="1152" height="864"></div>
+          <p class="shop-product-category" data-i18n="shop.categoryTools">Dụng cụ hoàn thiện</p>
+          <h3 data-i18n="shop.product.deburringName">Bộ dao gọt ba-via</h3>
+          <p class="shop-product-description" data-i18n="shop.product.deburringDescription">Làm sạch ba-via và chi tiết thừa sau khi in.</p>
+          <div class="shop-product-details">
+            <p><span data-i18n="shop.priceLabel">Giá:</span> <span class="todo" data-i18n="shop.todoPrice">[CẦN ĐIỀN: giá]</span></p>
+            <p><span data-i18n="shop.stockLabel">Tình trạng:</span> <span class="todo" data-i18n="shop.todoStock">[CẦN ĐIỀN: còn hàng?]</span></p>
+          </div>
+          <a class="button button-small" href="#" data-todo="[CẦN ĐIỀN: link Zalo]" data-todo-en="[TO FILL: Zalo link]" data-i18n="shop.orderCta">Đặt qua Zalo</a>
+        </article>
+        <article class="shop-product" data-category="tools">
+          <div class="shop-product-art"><img src="assets/phu-kien/dung-cu/giay-nham.svg" alt="Hình minh họa giấy nhám nhiều độ hạt" data-i18n-alt="shop.img.sandpaper" loading="lazy" decoding="async" width="800" height="600"></div>
+          <p class="shop-product-category" data-i18n="shop.categoryTools">Dụng cụ hoàn thiện</p>
+          <h3 data-i18n="shop.product.sandpaperName">Giấy nhám nhiều độ hạt</h3>
+          <p class="shop-product-description" data-i18n="shop.product.sandpaperDescription">Làm mịn bề mặt mẫu in sau khi hoàn thiện thô.</p>
+          <div class="shop-product-details">
+            <p><span data-i18n="shop.priceLabel">Giá:</span> <span class="todo" data-i18n="shop.todoPrice">[CẦN ĐIỀN: giá]</span></p>
+            <p><span data-i18n="shop.stockLabel">Tình trạng:</span> <span class="todo" data-i18n="shop.todoStock">[CẦN ĐIỀN: còn hàng?]</span></p>
+          </div>
+          <a class="button button-small" href="#" data-todo="[CẦN ĐIỀN: link Zalo]" data-todo-en="[TO FILL: Zalo link]" data-i18n="shop.orderCta">Đặt qua Zalo</a>
+        </article>
+        <article class="shop-product" data-category="storage">
+          <div class="shop-product-art"><img src="assets/phu-kien/bao-quan/hop-say-soi.svg" alt="Hình minh họa hộp sấy giữ khô sợi" data-i18n-alt="shop.img.dryer" loading="lazy" decoding="async" width="800" height="600"></div>
+          <p class="shop-product-category" data-i18n="shop.categoryStorage">Bảo quản sợi</p>
+          <h3 data-i18n="shop.product.dryerName">Hộp sấy và giữ khô sợi</h3>
+          <p class="shop-product-description" data-i18n="shop.product.dryerDescription">Hỗ trợ giảm độ ẩm cho sợi nhựa trong quá trình bảo quản.</p>
+          <div class="shop-product-details">
+            <p><span data-i18n="shop.priceLabel">Giá:</span> <span class="todo" data-i18n="shop.todoPrice">[CẦN ĐIỀN: giá]</span></p>
+            <p><span data-i18n="shop.stockLabel">Tình trạng:</span> <span class="todo" data-i18n="shop.todoStock">[CẦN ĐIỀN: còn hàng?]</span></p>
+          </div>
+          <a class="button button-small" href="#" data-todo="[CẦN ĐIỀN: link Zalo]" data-todo-en="[TO FILL: Zalo link]" data-i18n="shop.orderCta">Đặt qua Zalo</a>
+        </article>
+        <article class="shop-product" data-category="storage">
+          <div class="shop-product-art"><img src="assets/phu-kien/bao-quan/tui-hut-am.svg" alt="Hình minh họa túi hút ẩm và túi zip giữ khô cuộn sợi" data-i18n-alt="shop.img.desiccant" loading="lazy" decoding="async" width="800" height="600"></div>
+          <p class="shop-product-category" data-i18n="shop.categoryStorage">Bảo quản sợi</p>
+          <h3 data-i18n="shop.product.desiccantName">Túi hút ẩm</h3>
+          <p class="shop-product-description" data-i18n="shop.product.desiccantDescription">Đặt trong hộp kín để hỗ trợ giữ sợi nhựa khô.</p>
+          <div class="shop-product-details">
+            <p><span data-i18n="shop.priceLabel">Giá:</span> <span class="todo" data-i18n="shop.todoPrice">[CẦN ĐIỀN: giá]</span></p>
+            <p><span data-i18n="shop.stockLabel">Tình trạng:</span> <span class="todo" data-i18n="shop.todoStock">[CẦN ĐIỀN: còn hàng?]</span></p>
+          </div>
+          <a class="button button-small" href="#" data-todo="[CẦN ĐIỀN: link Zalo]" data-todo-en="[TO FILL: Zalo link]" data-i18n="shop.orderCta">Đặt qua Zalo</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shop-purchase">
+      <div class="container">
+        <div class="section-heading">
+          <h2 data-i18n="shop.purchaseTitle">Cách mua</h2>
+        </div>
+        <ol class="shop-steps">
+          <li>
+            <h3 data-i18n="shop.stepChoose">Chọn món</h3>
+            <p data-i18n="shop.stepChooseBody">Chọn phụ kiện phù hợp với máy và nhu cầu sử dụng.</p>
+          </li>
+          <li>
+            <h3 data-i18n="shop.stepMessage">Nhắn Zalo tên sản phẩm và số lượng</h3>
+            <p data-i18n="shop.stepMessageBody">Sen3D xác nhận thông tin đơn hàng qua trao đổi.</p>
+          </li>
+          <li>
+            <h3 data-i18n="shop.stepReceive">Nhận hàng</h3>
+            <p><span data-i18n="shop.deliveryLabel">Hình thức giao/nhận và phí ship:</span> <span class="todo" data-i18n="shop.todoDelivery">[CẦN ĐIỀN: hình thức giao/nhận, phí ship]</span></p>
+          </li>
+        </ol>
+        <div class="shop-policies">
+          <div>
+            <h3 data-i18n="shop.paymentLabel">Thanh toán:</h3>
+            <p class="todo" data-i18n="shop.todoPayment">[CẦN ĐIỀN: hình thức thanh toán]</p>
+          </div>
+          <div>
+            <h3 data-i18n="shop.returnsLabel">Đổi trả:</h3>
+            <p class="todo" data-i18n="shop.todoReturns">[CẦN ĐIỀN: chính sách đổi trả]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shop-suggestion">
+      <div class="section-heading container">
+        <div>
+          <h2 data-i18n="shop.suggestionTitle">Không tự in?</h2>
+          <p data-i18n="shop.suggestionBody">Gửi file cho Sen3D in giúp.</p>
+        </div>
+        <a class="button" href="index.html#lien-he" data-i18n="shop.suggestionCta">Liên hệ Sen3D</a>
+      </div>
+    </section>
+
+    <section class="preview-workbench" aria-labelledby="preview-title">
+      <div class="preview-heading">
+        <div>
+          <h1 id="preview-title" data-i18n="preview.title">Xem trước mô hình 3D</h1>
+          <p data-i18n="preview.intro">Mở STL, OBJ, 3MF hoặc GLB để xoay và kiểm tra mô hình ngay trên trình duyệt.</p>
+        </div>
+        <a class="preview-help-link" href="index.html#chuan-bi" data-i18n="preview.fileGuide">Hướng dẫn chuẩn bị file</a>
+      </div>
+
+      <section class="preview-panel" aria-label="Trình xem mô hình 3D" data-i18n-aria-label="preview.panelLabel">
+        <div class="preview-toolbar">
+          <div class="preview-file-action">
+            <input id="file-input" class="visually-hidden" type="file" accept=".stl,.obj,.3mf,.glb" aria-label="Chọn file STL, OBJ, 3MF hoặc GLB" data-i18n-aria-label="preview.chooseFileLabel">
+            <label class="button button-small" for="file-input" data-i18n="preview.chooseFile">Chọn tệp 3D</label>
+            <p class="preview-formats" data-i18n="preview.formats">Định dạng: STL, OBJ, 3MF, GLB</p>
+          </div>
+          <div class="preview-controls">
+            <button class="preview-tool" type="button" data-toggle-grid aria-pressed="true" disabled data-i18n="preview.gridOn">Ẩn lưới</button>
+            <button class="preview-tool" type="button" data-reset-view disabled data-i18n="preview.reset">Đặt lại góc nhìn</button>
+          </div>
+        </div>
+
+        <div class="preview-layout">
+          <div class="viewer-column">
+            <div class="viewer-stage" data-drop-zone>
+              <canvas class="viewer-canvas" aria-label="Bản xem trước mô hình 3D" data-i18n-aria-label="preview.canvasLabel">
+                <span data-i18n="preview.canvasFallback">Trình duyệt này không hỗ trợ khung xem 3D.</span>
+              </canvas>
+              <div class="viewer-empty" data-empty-state>
+                <p class="viewer-empty-title" data-i18n="preview.emptyTitle">Chưa có mô hình</p>
+                <p data-i18n="preview.emptyBody">Chọn tệp hoặc kéo thả file 3D vào đây để bắt đầu xem.</p>
+              </div>
+              <p class="viewer-status" role="status" aria-live="polite" data-viewer-status data-i18n="preview.loading">Đang nạp trình xem 3D…</p>
+              <button class="viewer-retry" type="button" data-retry hidden data-i18n="preview.retry">Thử nạp lại</button>
+            </div>
+            <p class="viewer-instructions" data-i18n="preview.instructions">Kéo để xoay mô hình. Cuộn để phóng to hoặc thu nhỏ.</p>
+          </div>
+
+          <aside class="model-details" aria-labelledby="model-details-title">
+            <h2 id="model-details-title" data-i18n="preview.detailsTitle">Thông tin mô hình</h2>
+            <dl class="model-metadata">
+              <div>
+                <dt data-i18n="preview.fileName">Tên tệp</dt>
+                <dd data-file-name data-i18n="preview.noFile">Chưa chọn tệp</dd>
+              </div>
+              <div>
+                <dt data-i18n="preview.fileType">Định dạng</dt>
+                <dd data-file-type>—</dd>
+              </div>
+              <div>
+                <dt data-i18n="preview.dimensions">Kích thước mô hình</dt>
+                <dd data-model-dimensions>—</dd>
+              </div>
+              <div>
+                <dt data-i18n="preview.fileSize">Dung lượng tệp</dt>
+                <dd data-file-size>—</dd>
+              </div>
+            </dl>
+            <p class="model-note" data-i18n="preview.unitsNote">Kích thước được đọc từ dữ liệu mô hình; hãy xác nhận đơn vị trong phần mềm cắt lớp trước khi gửi in.</p>
+          </aside>
+        </div>
+      </section>
+
+      <p class="preview-privacy" data-i18n="preview.privacy">Mô hình được xử lý trên thiết bị của bạn, không tải lên máy chủ. Cần kết nối internet để nạp bộ dựng 3D.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid container">
+      <div>
+        <a class="brand" href="index.html#top"><b data-i18n="shop.brandName">Sen3D</b></a>
+        <p><span class="todo" data-i18n="todo.company">[CẦN ĐIỀN: tên công ty đăng ký]</span><br><span data-i18n="footer.businessId">Mã số doanh nghiệp:</span> <span class="todo" data-i18n="todo.businessId">[CẦN ĐIỀN: mã số doanh nghiệp]</span></p>
+      </div>
+      <div class="footer-links">
+        <div><a href="phu-kien.html" aria-current="page" data-i18n="shop.navLink">Phụ kiện</a></div>
+        <div><a href="#" data-todo="[CẦN ĐIỀN: link Chính sách bảo mật]" data-todo-en="[TO FILL: Privacy Policy link]" data-i18n="footer.privacy">Chính sách bảo mật</a><small data-i18n="footer.legalDraft">Phòng Pháp chế soạn</small></div>
+        <div><a href="#" data-todo="[CẦN ĐIỀN: link Điều khoản]" data-todo-en="[TO FILL: Terms link]" data-i18n="footer.terms">Điều khoản</a><small data-i18n="footer.legalDraft">Phòng Pháp chế soạn</small></div>
+      </div>
+      <div>
+        <div class="footer-social">
+          <a href="#" data-todo="[CẦN ĐIỀN: link Facebook]" data-todo-en="[TO FILL: Facebook link]" data-i18n="shop.socialFacebook">Facebook</a>
+          <a href="#" data-todo="[CẦN ĐIỀN: link TikTok]" data-todo-en="[TO FILL: TikTok link]" data-i18n="shop.socialTikTok">TikTok</a>
+        </div>
+        <p data-i18n="footer.copyright">© Sen3D, TP.HCM</p>
+      </div>
+    </div>
+  </footer>
+  <script src="main.js"></script>
+  <script src="phu-kien.js"></script>
+  <script type="module" src="preview.js"></script>
+</body>
+</html>

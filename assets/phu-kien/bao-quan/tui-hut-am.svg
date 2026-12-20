@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Túi hút ẩm và túi zip giữ khô cuộn sợi">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#f1ece2"/></linearGradient>
+    <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f3ff" stop-opacity=".75"/><stop offset="1" stop-color="#c6dcf2" stop-opacity=".55"/></linearGradient>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.5" fill="#c9ced4"/></pattern>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="490" rx="270" ry="28" fill="#000" opacity=".14" filter="url(#sh)"/>
+  <!-- vacuum bag with spool -->
+  <g transform="translate(300 290)">
+    <circle r="135" fill="#2b2f35"/>
+    <circle r="120" fill="#f3f4f6"/>
+    <g stroke="#d6d9de" stroke-width="2" fill="none"><circle r="106"/><circle r="92"/><circle r="78"/></g>
+    <circle r="60" fill="#2b2f35"/>
+    <circle r="30" fill="#e9ecef"/>
+    <rect x="-165" y="-180" width="330" height="355" rx="18" fill="url(#bag)" stroke="#a9c4e2" stroke-width="2"/>
+    <rect x="-165" y="-180" width="330" height="22" rx="10" fill="#1e90ff"/>
+    <path d="M-140 -140 Q-100 -150 -60 -142" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7" fill="none"/>
+  </g>
+  <!-- desiccant packets -->
+  <g transform="translate(590 400) rotate(-12)">
+    <rect x="-55" y="-38" width="110" height="76" rx="8" fill="#fbfbfb" stroke="#d3d7dc" stroke-width="2"/>
+    <rect x="-45" y="-28" width="90" height="56" rx="4" fill="url(#dots)"/>
+  </g>
+  <g transform="translate(660 320) rotate(14)">
+    <rect x="-50" y="-34" width="100" height="68" rx="8" fill="#fbfbfb" stroke="#d3d7dc" stroke-width="2"/>
+    <rect x="-40" y="-24" width="80" height="48" rx="4" fill="url(#dots)"/>
+  </g>
+  <g transform="translate(560 270) rotate(-4)">
+    <rect x="-46" y="-32" width="92" height="64" rx="8" fill="#fbfbfb" stroke="#d3d7dc" stroke-width="2"/>
+    <rect x="-36" y="-22" width="72" height="44" rx="4" fill="url(#dots)"/>
+  </g>
+</svg>
