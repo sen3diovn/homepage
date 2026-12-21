@@ -39,8 +39,6 @@ Form chưa có backend; comment TODO đánh dấu chỗ nối form và GA4. Liê
 - Mã số doanh nghiệp.
 - Link Chính sách bảo mật (Phòng Pháp chế soạn).
 - Link Điều khoản (Phòng Pháp chế soạn).
-- Link Facebook.
-- Link TikTok.
 - Các trường LocalBusiness: địa chỉ xưởng, số điện thoại, email.
 - Giá và tình trạng còn hàng của từng phụ kiện.
 - Link Zalo cho trang phụ kiện.
