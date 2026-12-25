@@ -33,12 +33,17 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Tektur:wght@600&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo/sen3d-icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Tektur:wght@600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/nen-mo-hinh-1920.webp" type="image/webp" media="(min-width: 60.01rem)">
+  <link rel="preload" as="image" href="assets/nen-mo-hinh-960.webp" type="image/webp" media="(max-width: 60rem)">
   <link rel="stylesheet" href="styles.css">
   <!-- TODO: Điền thông tin LocalBusiness trước khi đưa lên mạng. -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Sen3D","address":"[CẦN ĐIỀN: địa chỉ xưởng]","telephone":"[CẦN ĐIỀN: số điện thoại]","email":"[CẦN ĐIỀN: email]","areaServed":"Thành phố Hồ Chí Minh","sameAs":["https://www.facebook.com/Sen3D.io.vn","https://www.tiktok.com/@sen3d.io.vn","https://www.youtube.com/@Sen3Dvn"]}</script>
 </head>
-<body>
+<body class="has-backdrop">
+  <a class="skip-link" href="#top" data-i18n="a11y.skip">Bỏ qua menu</a>
+  <div class="page-backdrop" aria-hidden="true"><div class="backdrop-photo"></div><div class="backdrop-veil"></div></div>
   <header class="site-header">
     <div class="header-inner container">
       <a class="brand" href="#top" aria-label="Sen3D, về đầu trang" data-i18n-aria-label="brand.home">
@@ -47,6 +52,13 @@
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" data-i18n="menu.toggle">Menu</button>
       <nav class="site-nav" id="nav">
+        <a href="#dich-vu" data-i18n="nav.services">Dịch vụ</a>
+        <a href="#sinh-vien" data-i18n="nav.students">Sinh viên</a>
+        <a href="#vat-lieu" data-i18n="nav.materials">Vật liệu</a>
+        <a href="#quy-trinh" data-i18n="nav.process">Quy trình</a>
+        <a href="#chuan-bi" data-i18n="nav.prep">Chuẩn bị file</a>
+        <a href="phu-kien.html#xem-truoc" data-i18n="shop.navLink">Phụ kiện</a>
+        <a href="#lien-he" data-i18n="nav.contact">Liên hệ</a>
         <div class="header-controls">
           <div class="theme-switch" role="group" aria-label="Chọn giao diện" data-i18n-aria-label="theme.group">
             <button type="button" data-theme-choice="light" aria-pressed="false" data-i18n="theme.light">Sáng</button><button type="button" data-theme-choice="dark" aria-pressed="false" data-i18n="theme.dark">Tối</button><button type="button" data-theme-choice="system" aria-pressed="false" data-i18n="theme.system">Hệ thống</button>
@@ -55,38 +67,29 @@
             <button type="button" data-language-choice="vi" aria-pressed="false" aria-label="Tiếng Việt" data-i18n-aria-label="language.vietnamese">VI</button><button type="button" data-language-choice="en" aria-pressed="false" aria-label="English" data-i18n-aria-label="language.english">EN</button>
           </div>
         </div>
-        <a href="#dich-vu" data-i18n="nav.services">Dịch vụ</a>
-        <a href="#sinh-vien" data-i18n="nav.students">Sinh viên</a>
-        <a href="#vat-lieu" data-i18n="nav.materials">Vật liệu</a>
-        <a href="#quy-trinh" data-i18n="nav.process">Quy trình</a>
-        <a href="#chuan-bi" data-i18n="nav.prep">Chuẩn bị file</a>
-        <a href="phu-kien.html" data-i18n="shop.navLink">Phụ kiện</a>
-        <a href="#lien-he" data-i18n="nav.contact">Liên hệ</a>
         <a class="button button-small" href="#lien-he" data-i18n="cta.quote">Gửi file báo giá</a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-inner container">
         <div class="hero-copy">
           <p class="location" data-i18n="hero.location">Xưởng in 3D tại TP.HCM</p>
-          <h1 id="hero-title" data-i18n="hero.title">In 3D cho đồ án, mẫu thử</h1>
+          <h1 id="hero-title" data-i18n="hero.title">In 3D cho đồ&nbsp;án, mẫu thử</h1>
           <p class="lead" data-i18n="hero.lead">Gửi file, chọn vật liệu, nhận báo giá từ xưởng tại TP.HCM.</p>
           <div class="actions">
             <a class="button" href="#lien-he" data-i18n="cta.quote">Gửi file báo giá</a>
             <a class="button secondary" href="#" data-todo="[CẦN ĐIỀN: link Zalo]" data-todo-en="[TO FILL: Zalo link]" data-i18n="cta.zalo">Nhắn Zalo</a>
           </div>
         </div>
-        <figure class="hero-visual">
-          <img src="assets/a-section-of-an-architectural-model-on-durham-1920.jpg" alt="Mô hình kiến trúc thu nhỏ trong ảnh tham khảo" data-i18n-alt="hero.imageAlt" width="1920" height="1440" fetchpriority="high">
-          <figcaption data-i18n="hero.caption">Mô hình tham khảo; ảnh này không phải sản phẩm Sen3D.</figcaption>
-        </figure>
+        <p class="hero-caption" data-i18n="hero.caption">Mô hình tham khảo; ảnh này không phải sản phẩm Sen3D.</p>
       </div>
     </section>
 
-    <section id="dich-vu" class="section container">
+    <section id="dich-vu" class="section container has-mini-model">
+      <img class="mini-model mini-model--right" src="assets/model-nhi/may-in.webp" alt="" aria-hidden="true" width="480" height="480" loading="lazy" decoding="async">
       <div class="section-heading">
         <h2 data-i18n="services.title">Dịch vụ in 3D</h2>
         <p data-i18n="services.intro">In FDM theo file cho mô hình đồ án, kiến trúc, sa bàn và chi tiết cơ khí.</p>
@@ -111,7 +114,8 @@
       <p class="callout" data-i18n="services.resin">Dịch vụ in resin hiện được thực hiện qua xưởng đối tác.</p>
     </section>
 
-    <section id="sinh-vien" class="section student-section">
+    <section id="sinh-vien" class="section student-section has-mini-model">
+      <img class="mini-model mini-model--left" src="assets/model-nhi/mu-tot-nghiep.webp" alt="" aria-hidden="true" width="480" height="480" loading="lazy" decoding="async">
       <div class="student-inner container">
         <div class="student-copy">
           <h2 data-i18n="students.title">Đồ án thành hình, từng bước một</h2>
@@ -126,7 +130,8 @@
       </div>
     </section>
 
-    <section id="vat-lieu" class="section container">
+    <section id="vat-lieu" class="section container has-mini-model">
+      <img class="mini-model mini-model--right" src="assets/model-nhi/cuon-nhua.webp" alt="" aria-hidden="true" width="480" height="480" loading="lazy" decoding="async">
       <div class="section-heading">
         <h2 data-i18n="materials.title">Vật liệu in FDM</h2>
         <p data-i18n="materials.intro">Chọn vật liệu theo độ cứng, độ dẻo và mục đích sử dụng của mẫu.</p>
@@ -167,7 +172,8 @@
       <p class="note" data-i18n="materials.resin">Resin: in qua xưởng đối tác.</p>
     </section>
 
-    <section class="section shop-promo">
+    <section class="section shop-promo has-mini-model">
+      <img class="mini-model mini-model--left" src="assets/model-nhi/dau-phun.webp" alt="" aria-hidden="true" width="480" height="480" loading="lazy" decoding="async">
       <div class="section-heading container">
         <div>
           <h2 data-i18n="shop.homeTitle">Phụ kiện in 3D</h2>
@@ -188,7 +194,8 @@
       </div>
     </section>
 
-    <section id="quy-trinh" class="section container">
+    <section id="quy-trinh" class="section container has-mini-model">
+      <img class="mini-model mini-model--right" src="assets/model-nhi/banh-rang.webp" alt="" aria-hidden="true" width="480" height="480" loading="lazy" decoding="async">
       <div class="section-heading">
         <h2 data-i18n="process.title">Quy trình 4 bước</h2>
         <p data-i18n="process.intro">Từ file mô hình đến khâu nhận hàng, thống nhất yêu cầu trước khi in.</p>
@@ -213,18 +220,20 @@
       </ol>
     </section>
 
-    <section class="section work-section">
+    <section class="section work-section has-mini-model">
+      <img class="mini-model mini-model--left" src="assets/model-nhi/thuyen.webp" alt="" aria-hidden="true" width="480" height="480" loading="lazy" decoding="async">
       <div class="container">
         <h2 data-i18n="work.title">Mô hình Sen3D nhận in</h2>
         <ul class="work-list">
-          <li data-i18n="work.architecture">Mô hình kiến trúc</li>
-          <li data-i18n="work.diorama">Sa bàn</li>
-          <li data-i18n="work.mechanical">Chi tiết cơ khí</li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 14 16 5l12 9M7 13v14h18V13M12 27v-9h8v9"/></svg><span data-i18n="work.architecture">Mô hình kiến trúc</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m3 23 8-8 5 4 6-9 7 13M4 27h24M9 18l2 7m11-12 2 9"/></svg><span data-i18n="work.diorama">Sa bàn</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M13 3h6l1 4 3 2 4-1 3 5-3 3v3l3 3-3 5-4-1-3 2-1 4h-6l-1-4-3-2-4 1-3-5 3-3v-3l-3-3 3-5 4 1 3-2z"/><circle cx="16" cy="17" r="4"/></svg><span data-i18n="work.mechanical">Chi tiết cơ khí</span></li>
         </ul>
       </div>
     </section>
 
-    <section id="chuan-bi" class="section container">
+    <section id="chuan-bi" class="section container has-mini-model">
+      <img class="mini-model mini-model--right" src="assets/model-nhi/khoi-lap-phuong.webp" alt="" aria-hidden="true" width="480" height="480" loading="lazy" decoding="async">
       <div class="section-heading">
         <h2 data-i18n="prep.title">Chuẩn bị file 3D</h2>
         <p data-i18n="prep.intro">Gửi mô hình ở định dạng phù hợp, kèm đơn vị, kích thước và số lượng.</p>
@@ -278,7 +287,8 @@
       </div>
     </section>
 
-    <section id="lien-he" class="section container">
+    <section id="lien-he" class="section container has-mini-model">
+      <img class="mini-model mini-model--left" src="assets/model-nhi/hoa-sen.webp" alt="" aria-hidden="true" width="480" height="480" loading="lazy" decoding="async">
       <div class="section-heading">
         <h2 data-i18n="contact.title">Gửi file để nhận báo giá</h2>
         <p data-i18n="contact.intro">Cho Sen3D biết yêu cầu, vật liệu, số lượng và hạn cần nhận.</p>
@@ -286,11 +296,11 @@
       <div class="contact-grid">
         <form id="quote-form" action="" method="post" novalidate>
           <div class="form-grid">
-            <label class="field"><span data-i18n="form.name">Họ tên</span><span class="required" data-i18n="form.required">Bắt buộc</span><input name="name" required aria-required="true" autocomplete="name"></label>
-            <label class="field"><span data-i18n="form.phone">Số điện thoại/Zalo</span><span class="required" data-i18n="form.required">Bắt buộc</span><input name="phone" required aria-required="true" autocomplete="tel"></label>
+            <label class="field"><span class="field-label"><span data-i18n="form.name">Họ tên</span><span class="required" data-i18n="form.required">Bắt buộc</span></span><input name="name" required aria-required="true" autocomplete="name"></label>
+            <label class="field"><span class="field-label"><span data-i18n="form.phone">Số điện thoại/Zalo</span><span class="required" data-i18n="form.required">Bắt buộc</span></span><input name="phone" type="tel" inputmode="tel" required aria-required="true" autocomplete="tel"></label>
             <label class="field"><span data-i18n="form.email">Email (không bắt buộc)</span><input name="email" type="email" autocomplete="email"></label>
             <label class="field"><span data-i18n="form.organization">Trường/công ty (không bắt buộc)</span><input name="organization"></label>
-            <label class="field full"><span data-i18n="form.description">Mô tả yêu cầu</span><span class="required" data-i18n="form.required">Bắt buộc</span><textarea name="description" required aria-required="true" rows="4"></textarea></label>
+            <label class="field full"><span class="field-label"><span data-i18n="form.description">Mô tả yêu cầu</span><span class="required" data-i18n="form.required">Bắt buộc</span></span><textarea name="description" required aria-required="true" rows="4"></textarea></label>
             <label class="field"><span data-i18n="form.material">Vật liệu mong muốn</span>
               <select name="material">
                 <option value="" data-i18n="form.materialUnknown">Chưa xác định</option>
@@ -301,7 +311,7 @@
                 <option data-i18n="form.resin">Resin (qua xưởng đối tác)</option>
               </select>
             </label>
-            <label class="field"><span data-i18n="form.quantity">Số lượng</span><span class="required" data-i18n="form.required">Bắt buộc</span><input name="quantity" required aria-required="true" inputmode="numeric"></label>
+            <label class="field"><span class="field-label"><span data-i18n="form.quantity">Số lượng</span><span class="required" data-i18n="form.required">Bắt buộc</span></span><input name="quantity" required aria-required="true" inputmode="numeric"></label>
             <label class="field"><span data-i18n="form.deadline">Hạn cần</span><input name="deadline" type="date"></label>
             <label class="field"><span data-i18n="form.file">File mô hình</span>
               <input name="file" type="file" accept=".stl,.3mf,.step,.stp,.obj">
@@ -348,9 +358,10 @@
         <p><span class="todo" data-i18n="todo.company">[CẦN ĐIỀN: tên công ty đăng ký]</span><br><span data-i18n="footer.businessId">Mã số doanh nghiệp:</span> <span class="todo" data-i18n="todo.businessId">[CẦN ĐIỀN: mã số doanh nghiệp]</span></p>
       </div>
       <div class="footer-links">
-        <div><a href="phu-kien.html" data-i18n="shop.navLink">Phụ kiện</a></div>
-        <div><a href="#" data-todo="[CẦN ĐIỀN: link Chính sách bảo mật]" data-todo-en="[TO FILL: Privacy Policy link]" data-i18n="footer.privacy">Chính sách bảo mật</a><small data-i18n="footer.legalDraft">Phòng Pháp chế soạn</small></div>
-        <div><a href="#" data-todo="[CẦN ĐIỀN: link Điều khoản]" data-todo-en="[TO FILL: Terms link]" data-i18n="footer.terms">Điều khoản</a><small data-i18n="footer.legalDraft">Phòng Pháp chế soạn</small></div>
+        <div><a href="phu-kien.html#xem-truoc" data-i18n="shop.navLink">Phụ kiện</a></div>
+        <div><a href="#" data-todo="[CẦN ĐIỀN: link Chính sách bảo mật]" data-todo-en="[TO FILL: Privacy Policy link]" data-i18n="footer.privacy">Chính sách bảo mật</a></div>
+        <div><a href="#" data-todo="[CẦN ĐIỀN: link Điều khoản]" data-todo-en="[TO FILL: Terms link]" data-i18n="footer.terms">Điều khoản</a></div>
+        <div><button type="button" class="motion-toggle" aria-pressed="false" data-i18n="motion.pause">Dừng chuyển động</button></div>
       </div>
       <div>
         <div class="footer-social">
@@ -364,5 +375,6 @@
   </footer>
   <!-- TODO: GA4 -->
   <script src="main.js"></script>
+  <script src="model-nhi.js" defer></script>
 </body>
 </html>

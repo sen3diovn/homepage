@@ -1,0 +1,287 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>render</title>
+<!-- Công cụ dựng model nhí cho trang chủ. Chạy: node tools/model-nhi/render.mjs. Trang web không nạp file này. -->
+<pre id="out">rendering</pre>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as T from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const BLUE = 0x1e90ff, PINK = 0xbf64b9, IVORY = 0xf6f1e4, CORAL = 0xff7a4d, MINT = 0x5fd0a8;
+const GOLD = 0xf0b63a, SILVER = 0xc3cbd6, NAVY = 0x24346e, YELLOW = 0xffd75a, INK = 0x14141f;
+const V = (x, y, z = 0) => new T.Vector3(x, y, z);
+
+// Nhựa in 3D: vân lớp ngang theo trục y
+function plastic(color, { lines = 0.07, rough = 0.5, metal = 0 } = {}) {
+  const m = new T.MeshPhysicalMaterial({ color, roughness: rough, metalness: metal, clearcoat: 0.25, clearcoatRoughness: 0.4, side: T.DoubleSide });
+  m.onBeforeCompile = (s) => {
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vLayer;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLayer=(modelMatrix*vec4(position,1.)).y;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vLayer;')
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\nnormal=normalize(normal+vec3(0.,${lines.toFixed(3)}*sin(vLayer*150.),0.));`);
+  };
+  m.customProgramCacheKey = () => `p${lines}`;
+  return m;
+}
+const flat = (color) => new T.MeshBasicMaterial({ color, toneMapped: false, side: T.DoubleSide });
+const gloss = (color) => new T.MeshPhysicalMaterial({ color, roughness: 0.18, clearcoat: 1 });
+
+function add(g, geo, mat, pos = [0, 0, 0], rot = [0, 0, 0], scale = [1, 1, 1]) {
+  const m = new T.Mesh(geo, mat.isMaterial ? mat : plastic(mat));
+  m.position.set(...pos); m.rotation.set(...rot); m.scale.set(...scale);
+  g.add(m); return m;
+}
+const box = (g, w, h, d, r, mat, pos, rot) => add(g, new RoundedBoxGeometry(w, h, d, 6, r), mat, pos, rot);
+const ball = (g, r, mat, pos, scale) => add(g, new T.SphereGeometry(r, 40, 28), mat, pos, [0, 0, 0], scale);
+const cyl = (g, r1, r2, h, mat, pos, rot, seg = 56) => add(g, new T.CylinderGeometry(r1, r2, h, seg), mat, pos, rot);
+const tube = (g, pts, r, mat) => {
+  const m = add(g, new T.TubeGeometry(new T.CatmullRomCurve3(pts), 48, r, 14), mat);
+  for (const p of [pts[0], pts[pts.length - 1]]) ball(g, r, m.material, [p.x, p.y, p.z]);
+  return m;
+};
+function legs(g, x, top, color, foot = color, z = 0) {
+  for (const s of [-1, 1]) {
+    tube(g, [V(s * x, top, z), V(s * x, 0.16, z)], 0.15, plastic(color));
+    ball(g, 0.2, plastic(foot), [s * x, 0.13, z + 0.08], [1, 0.65, 1.3]);
+  }
+}
+function arm(g, pts, color) {
+  tube(g, pts, 0.115, plastic(color));
+  const e = pts[pts.length - 1];
+  ball(g, 0.165, plastic(color), [e.x, e.y, e.z]);
+}
+
+// Khuôn mặt nằm trên mặt phẳng z=0, hướng +z
+function face(parent, pos, scale, { eyes = 'open', mouth = 'smile', brows, blush = true, gap = 0.29 }) {
+  const f = new T.Group(); f.position.set(...pos); f.scale.setScalar(scale); parent.add(f);
+  const ink = gloss(INK), white = flat(0xffffff), dark = flat(0x5a1626), line = flat(INK);
+  const arc = (x, y, w, h, r = 0.032, m = line) => tube(f, [V(x - w, y, 0.03), V(x - w * 0.6, y + h * 0.7, 0.03), V(x, y + h, 0.03), V(x + w * 0.6, y + h * 0.7, 0.03), V(x + w, y, 0.03)], r, m);
+  const open = (x) => {
+    ball(f, 0.17, ink, [x, 0.1, 0], [1, 1.24, 0.35]);
+    ball(f, 0.058, white, [x - 0.05, 0.19, 0.06], [1, 1.1, 0.3]);
+    ball(f, 0.027, white, [x + 0.06, 0.03, 0.065], [1, 1, 0.3]);
+  };
+  for (const s of [-1, 1]) {
+    const x = s * gap;
+    if (eyes === 'open' || eyes === 'focus' || (eyes === 'wink' && s < 0)) open(x);
+    if (eyes === 'wink' && s > 0) arc(x, 0.05, 0.16, 0.13, 0.036);
+    if (eyes === 'closed') arc(x, 0.05, 0.16, 0.14, 0.036);
+    if (eyes === 'sparkle') {
+      ball(f, 0.19, ink, [x, 0.1, 0], [1, 1.2, 0.35]);
+      const star = new T.Shape();
+      for (let i = 0; i < 8; i++) {
+        const a = i * Math.PI / 4 + Math.PI / 2, r = i % 2 ? 0.03 : 0.095;
+        star[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r);
+      }
+      add(f, new T.ShapeGeometry(star), white, [x - 0.04, 0.17, 0.085]);
+      ball(f, 0.032, white, [x + 0.07, 0.01, 0.07], [1, 1, 0.3]);
+    }
+    if (eyes === 'wide' || eyes === 'up') {
+      const up = eyes === 'up';
+      ball(f, 0.225, ink, [x, 0.12, -0.015], [1, 1.12, 0.25]);
+      ball(f, 0.2, flat(0xfdfdff), [x, 0.12, 0.005], [1, 1.12, 0.28]);
+      ball(f, up ? 0.105 : 0.085, ink, [x + (up ? 0.05 : 0), up ? 0.22 : 0.12, 0.055], [1, 1.1, 0.25]);
+      ball(f, 0.03, white, [x + (up ? 0.02 : -0.03), up ? 0.26 : 0.16, 0.085], [1, 1, 0.3]);
+    }
+    if (blush) ball(f, 0.1, flat(0xff7f9d), [s * (gap + 0.2), -0.13, 0.0], [1.15, 0.7, 0.2]);
+    if (brows === 'angry') tube(f, [V(x - s * 0.17, 0.3, 0.07), V(x + s * 0.15, 0.44, 0.05)], 0.04, line);
+    if (brows === 'worried') tube(f, [V(x - s * 0.13, 0.52, 0.04), V(x + s * 0.13, 0.43, 0.04)], 0.032, line);
+    if (brows === 'high') arc(x, 0.46, 0.12, 0.07, 0.028);
+  }
+  if (mouth === 'smile') arc(0, -0.13, 0.15, -0.1, 0.032);
+  if (mouth === 'grin' || mouth === 'laugh') {
+    const w = mouth === 'laugh' ? 0.25 : 0.2, h = mouth === 'laugh' ? 0.36 : 0.27;
+    const s = new T.Shape(); s.moveTo(-w, 0); s.quadraticCurveTo(0, -0.05, w, 0); s.bezierCurveTo(w, -h * 1.25, -w, -h * 1.25, -w, 0);
+    add(f, new T.ShapeGeometry(s, 40), dark, [0, -0.09, 0.055]);
+    ball(f, w * 0.52, flat(0xff6f86), [0, -0.09 - h * 0.7, 0.06], [1, 0.62, 0.05]);
+  }
+  if (mouth === 'tongue') {
+    arc(0, -0.13, 0.19, -0.1, 0.034);
+    add(f, new T.CapsuleGeometry(0.075, 0.08, 8, 20), flat(0xff5f7c), [0.06, -0.29, 0.03], [0, 0, 0.12], [1, 1, 0.4]);
+  }
+  if (mouth === 'o') { ball(f, 0.105, dark, [0, -0.24, 0.02], [1, 1.3, 0.3]); }
+  if (mouth === 'flat') tube(f, [V(-0.13, -0.19, 0.04), V(0, -0.175, 0.04), V(0.13, -0.19, 0.04)], 0.034, line);
+  if (mouth === 'wobble') tube(f, [-3, -2, -1, 0, 1, 2, 3].map((i) => V(i * 0.062, -0.23 + (i % 2 ? 0.035 : -0.035), 0.04)), 0.03, line);
+  return f;
+}
+
+function extrude(shape, depth, bevel = 0.06) {
+  const g = new T.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 6, curveSegments: 24 });
+  g.translate(0, 0, -depth / 2); return g;
+}
+
+const models = {
+  'may-in'(g) {
+    legs(g, 0.4, 0.45, BLUE);
+    box(g, 1.6, 0.92, 0.95, 0.17, BLUE, [0, 0.8, 0]);
+    for (const s of [-1, 1]) box(g, 0.24, 1.2, 0.5, 0.09, BLUE, [s * 0.68, 1.75, -0.05]);
+    box(g, 1.6, 0.27, 0.56, 0.11, BLUE, [0, 2.33, -0.05]);
+    box(g, 1.02, 0.08, 0.72, 0.035, 0x39404f, [0, 1.3, 0.02]);
+    cyl(g, 0.035, 0.035, 1.2, plastic(SILVER, { metal: 0.6, rough: 0.3 }), [0, 1.98, 0], [0, 0, Math.PI / 2]);
+    box(g, 0.36, 0.32, 0.32, 0.06, IVORY, [0.05, 1.93, 0.08]);
+    cyl(g, 0.09, 0.025, 0.14, GOLD, [0.05, 1.7, 0.08]);
+    box(g, 0.27, 0.27, 0.27, 0.04, PINK, [0.05, 1.47, 0.08]);
+    arm(g, [V(0.74, 0.8), V(1.05, 0.95, 0.06), V(1.18, 1.38, 0.1)], BLUE);
+    arm(g, [V(-0.74, 0.85), V(-0.98, 0.7, 0.06), V(-1.0, 0.45, 0.12)], BLUE);
+    face(g, [0, 0.86, 0.485], 0.95, { eyes: 'open', mouth: 'grin', gap: 0.33 });
+  },
+  'mu-tot-nghiep'(g) {
+    legs(g, 0.34, 0.45, IVORY);
+    box(g, 1.36, 1.1, 1.05, 0.12, IVORY, [0, 0.88, 0]);
+    const r = new T.Shape(); r.moveTo(-0.88, 0); r.lineTo(0.88, 0); r.lineTo(0, 0.72); r.closePath();
+    add(g, extrude(r, 1.15, 0.07), plastic(PINK), [0, 1.4, 0]);
+    const gable = new T.Shape(); gable.moveTo(-0.55, 0); gable.lineTo(0.55, 0); gable.lineTo(0, 0.45); gable.closePath();
+    add(g, extrude(gable, 0.04, 0.03), plastic(IVORY), [0, 1.45, 0.65]);
+    const cap = new T.Group(); cap.position.set(0.02, 2.08, 0.05); cap.rotation.set(0.12, 0, -0.13); g.add(cap);
+    cyl(cap, 0.36, 0.42, 0.32, NAVY, [0, 0, 0]);
+    box(cap, 1.0, 0.08, 1.0, 0.035, NAVY, [0, 0.2, 0], [0, Math.PI / 4, 0]);
+    ball(cap, 0.06, GOLD, [0, 0.26, 0]);
+    tube(cap, [V(0, 0.27, 0), V(0.32, 0.28, 0.22), V(0.52, 0.2, 0.3), V(0.54, -0.08, 0.3)], 0.024, plastic(GOLD));
+    cyl(cap, 0.045, 0.095, 0.24, GOLD, [0.54, -0.18, 0.3]);
+    for (const s of [-1, 1]) arm(g, [V(s * 0.62, 1.05), V(s * 1.02, 0.86, 0.05), V(s * 0.74, 0.6, 0.16)], IVORY);
+    face(g, [0, 0.95, 0.535], 0.98, { eyes: 'sparkle', mouth: 'smile', gap: 0.3 });
+  },
+  'cuon-nhua'(g) {
+    legs(g, 0.36, 0.5, IVORY);
+    const s = new T.Group(); s.position.y = 1.22; s.rotation.y = -0.32; g.add(s);
+    const q = [Math.PI / 2, 0, 0];
+    for (const z of [-0.42, 0.42]) {
+      cyl(s, 0.96, 0.96, 0.12, IVORY, [0, 0, z], q);
+      add(s, new T.TorusGeometry(0.96, 0.065, 18, 72), plastic(IVORY), [0, 0, z]);
+    }
+    cyl(s, 0.78, 0.78, 0.76, CORAL, [0, 0, 0], q);
+    for (let i = 0; i < 7; i++) add(s, new T.TorusGeometry(0.82, 0.056, 14, 72), plastic(CORAL), [0, 0, -0.32 + i * 0.107]);
+    add(s, new T.TorusGeometry(0.78, 0.03, 12, 72), plastic(CORAL), [0, 0, 0.49]);
+    tube(s, [V(0.3, 0.8, -0.1), V(0.85, 0.72, -0.1), V(1.25, 0.95, 0), V(1.42, 1.28, 0.1), V(1.2, 1.46, 0.15), V(1.02, 1.26, 0.18), V(1.2, 1.1, 0.2)], 0.06, plastic(CORAL));
+    face(s, [0, 0.08, 0.495], 1.12, { eyes: 'wink', mouth: 'tongue', gap: 0.3 });
+    arm(g, [V(-0.9, 1.1), V(-1.18, 1.0, 0.15), V(-1.28, 1.28, 0.25)], IVORY);
+    arm(g, [V(0.85, 0.95, 0.2), V(1.12, 0.75, 0.3), V(0.98, 0.52, 0.42)], IVORY);
+  },
+  'dau-phun'(g) {
+    const steel = plastic(SILVER, { metal: 0.35, rough: 0.35 }), h = Math.PI / 6;
+    for (let i = 0; i < 4; i++) cyl(g, 0.56 - i * 0.03, 0.56 - i * 0.03, 0.1, steel, [0, 2.12 + i * 0.18, 0]);
+    cyl(g, 0.3, 0.3, 0.8, steel, [0, 2.3, 0]);
+    const brass = plastic(GOLD, { metal: 0.15, rough: 0.4 });
+    box(g, 1.5, 1.12, 1.05, 0.2, brass, [0, 1.45, 0]);
+    cyl(g, 0.6, 0.15, 0.5, brass, [0, 0.68, 0], [0, h, 0], 6);
+    ball(g, 0.12, plastic(PINK), [0, 0.35, 0]);
+    add(g, new T.ConeGeometry(0.095, 0.18, 32), plastic(PINK), [0, 0.45, 0]);
+    for (const s of [-1, 1]) {
+      tube(g, [V(s * 0.55, 1.0), V(s * 0.6, 0.6), V(s * 0.58, 0.16)], 0.14, brass);
+      ball(g, 0.2, brass, [s * 0.58, 0.13, 0.08], [1, 0.65, 1.3]);
+      arm(g, [V(s * 0.72, 1.2), V(s * 1.05, 1.08, 0.3), V(s * 0.72, 1.27, 0.62)], GOLD);
+    }
+    face(g, [0, 1.56, 0.535], 0.95, { eyes: 'wide', mouth: 'o', brows: 'high', gap: 0.28, blush: false });
+  },
+  'banh-rang'(g) {
+    legs(g, 0.34, 0.55, BLUE);
+    const s = new T.Shape(), n = 8;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.PI / 8, p = (r, d) => [Math.cos(a + d) * r, Math.sin(a + d) * r];
+      s[i ? 'lineTo' : 'moveTo'](...p(0.8, -0.25)); s.lineTo(...p(1.02, -0.17)); s.lineTo(...p(1.02, 0.17)); s.lineTo(...p(0.8, 0.25));
+    }
+    s.closePath();
+    add(g, extrude(s, 0.42, 0.09), plastic(BLUE), [0, 1.32, 0]);
+    cyl(g, 0.74, 0.74, 0.1, 0x8cc8ff, [0, 1.32, 0.31], [Math.PI / 2, 0, 0]);
+    add(g, new T.TorusGeometry(0.74, 0.06, 16, 72), plastic(BLUE), [0, 1.32, 0.34]);
+    face(g, [0, 1.36, 0.37], 1.0, { eyes: 'focus', mouth: 'flat', brows: 'angry', gap: 0.27, blush: false });
+    arm(g, [V(-0.85, 1.05, 0.1), V(-1.2, 0.85, 0.15), V(-1.0, 0.6, 0.3)], BLUE);
+    arm(g, [V(0.85, 1.05, 0.1), V(1.2, 0.95, 0.2), V(1.3, 1.22, 0.32)], BLUE);
+    const w = new T.Group(); w.position.set(1.32, 1.26, 0.42); w.rotation.z = -0.2; g.add(w);
+    const steel = plastic(SILVER, { metal: 0.45, rough: 0.3, lines: 0.03 });
+    box(w, 0.15, 1.0, 0.1, 0.045, steel, [0, 0.2, 0]);
+    add(w, new T.TorusGeometry(0.17, 0.075, 14, 40, Math.PI * 1.45), steel, [0, 0.83, 0], [0, 0, Math.PI * 0.775 - Math.PI / 2 + 0.0 + Math.PI]);
+  },
+  'thuyen'(g) {
+    legs(g, 0.36, 0.5, CORAL);
+    const hull = new T.SphereGeometry(1, 64, 32, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
+    add(g, hull, plastic(CORAL), [0, 1.4, 0], [0, 0, 0], [1.2, 1.08, 0.78]);
+    const rim = add(g, new T.TorusGeometry(1, 0.075, 18, 80), plastic(IVORY), [0, 1.4, 0], [Math.PI / 2, 0, 0], [1.2, 0.78, 1]);
+    rim.renderOrder = 1;
+    cyl(g, 1, 1, 0.05, 0xe9c79a, [0, 1.4, 0]).scale.set(1.17, 1, 0.75);
+    box(g, 0.72, 0.5, 0.55, 0.1, IVORY, [-0.28, 1.66, -0.05]);
+    box(g, 0.84, 0.12, 0.66, 0.05, BLUE, [-0.28, 1.95, -0.05]);
+    cyl(g, 0.045, 0.045, 1.35, 0xb98254, [0.38, 2.05, 0]);
+    ball(g, 0.075, GOLD, [0.38, 2.74, 0]);
+    const f = new T.Shape(); f.moveTo(0, 0); f.lineTo(0.58, -0.2); f.lineTo(0, -0.42); f.closePath();
+    add(g, extrude(f, 0.03, 0.025), plastic(PINK), [0.44, 2.66, 0]);
+    face(g, [0, 1.06, 0.775], 0.98, { eyes: 'open', mouth: 'laugh', gap: 0.31 }).rotation.x = 0.22;
+    for (const s of [-1, 1]) arm(g, [V(s * 1.05, 1.15, 0.15), V(s * 1.35, 1.4, 0.2), V(s * 1.4, 1.85, 0.22)], CORAL);
+  },
+  'khoi-lap-phuong'(g) {
+    legs(g, 0.36, 0.45, YELLOW);
+    box(g, 1.55, 1.5, 1.4, 0.22, YELLOW, [0, 1.08, 0]);
+    face(g, [0, 1.1, 0.71], 1.08, { eyes: 'up', mouth: 'wobble', brows: 'worried', gap: 0.29 });
+    const drop = gloss(0x6cc8ff);
+    ball(g, 0.105, drop, [-0.62, 1.52, 0.72]);
+    add(g, new T.ConeGeometry(0.09, 0.2, 32), drop, [-0.62, 1.65, 0.72]);
+    arm(g, [V(0.72, 1.05), V(1.18, 1.3, 0.08), V(1.08, 1.75, 0.15), V(0.72, 1.92, 0.25)], YELLOW);
+    arm(g, [V(-0.72, 0.95), V(-1.02, 0.78, 0.1), V(-1.02, 0.5, 0.18)], YELLOW);
+  },
+  'hoa-sen'(g) {
+    const pad = cyl(g, 1.3, 1.22, 0.13, MINT, [0, 0.07, 0]); pad.scale.z = 0.85;
+    const geo = new T.SphereGeometry(1, 36, 28), p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const y = p.getY(i), t = (y + 1) / 2;
+      p.setXYZ(i, p.getX(i) * (1 - 0.55 * t ** 3), y + 0.16 * t ** 6, p.getZ(i) - 0.5 * (t - 0.4) ** 2);
+    }
+    geo.computeVertexNormals();
+    const ring = (count, tilt, h, w, color, offset, y) => {
+      for (let i = 0; i < count; i++) {
+        if (tilt < 1 && Math.cos((i / count) * Math.PI * 2 + offset) > 0.35) continue; // chừa chỗ cho mặt
+        const o = new T.Group(); o.position.y = y; o.rotation.y = (i / count) * Math.PI * 2 + offset; g.add(o);
+        const t = new T.Group(); t.position.z = 0.32; t.rotation.x = tilt; o.add(t);
+        add(t, geo, plastic(color), [0, h, 0], [0, 0, 0], [w, h, 0.13]);
+      }
+    };
+    ring(9, 1.28, 0.5, 0.34, PINK, 0, 0.26);
+    ring(9, 0.72, 0.62, 0.36, 0xd07fca, Math.PI / 9, 0.32);
+    const back = new T.Group(); g.add(back);
+    for (const [a, h, c] of [[-0.95, 0.66, PINK], [0.95, 0.66, PINK], [-0.5, 0.78, 0xd07fca], [0.5, 0.78, 0xd07fca], [0, 0.86, PINK]]) {
+      const t = new T.Group(); t.position.set(0, 0.62, -0.22 - Math.abs(a) * 0.08); t.rotation.z = -a; back.add(t);
+      add(t, geo, plastic(c), [0, h, 0], [0, 0, 0], [0.42, h, 0.16]);
+    }
+    ball(g, 0.7, plastic(0xf3bfe6), [0, 1.05, 0.12], [1.06, 0.98, 0.9]);
+    face(g, [0, 1.16, 0.745], 1.05, { eyes: 'closed', mouth: 'smile', gap: 0.27 });
+    for (const s of [-1, 1]) arm(g, [V(s * 0.62, 0.85, 0.3), V(s * 0.52, 0.62, 0.7), V(s * 0.12, 0.7, 0.88)], 0xf3bfe6);
+  },
+};
+
+const SIZE = 1200, OUT = 480;
+const renderer = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(SIZE, SIZE); renderer.setClearColor(0, 0);
+renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
+const scene = new T.Scene();
+scene.environment = new T.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.62;
+const key = new T.DirectionalLight(0xffffff, 1.9); key.position.set(-3, 5, 5); scene.add(key);
+const rim = new T.DirectionalLight(0xcfe4ff, 1.2); rim.position.set(4, 3, -4); scene.add(rim);
+const camera = new T.PerspectiveCamera(28, 1, 0.1, 50);
+camera.position.set(1.7, 3.1, 8.2); camera.lookAt(0, 1.25, 0);
+
+const shot = document.createElement('canvas'); shot.width = shot.height = SIZE;
+const sctx = shot.getContext('2d', { willReadFrequently: true });
+const data = {};
+for (const [name, build] of Object.entries(models)) {
+  const g = new T.Group(); build(g); scene.add(g); renderer.render(scene, camera);
+  sctx.clearRect(0, 0, SIZE, SIZE); sctx.drawImage(renderer.domElement, 0, 0);
+  const px = sctx.getImageData(0, 0, SIZE, SIZE).data;
+  let x0 = SIZE, y0 = SIZE, x1 = 0, y1 = 0;
+  for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) if (px[(y * SIZE + x) * 4 + 3] > 8) {
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+  }
+  if (x0 === 0 || y0 === 0 || x1 === SIZE - 1 || y1 === SIZE - 1) throw new Error(`Bị cắt khung: ${name}`);
+  const w = x1 - x0 + 1, h = y1 - y0 + 1, k = Math.min(464 / w, 470 / h);
+  const c = document.createElement('canvas'); c.width = c.height = OUT;
+  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+  x.drawImage(shot, x0, y0, w, h, (OUT - w * k) / 2, OUT - 2 - h * k, w * k, h * k);
+  data[name] = c.toDataURL('image/webp', 0.9);
+  scene.remove(g);
+}
+document.querySelector('#out').textContent = JSON.stringify(data);
+document.title = 'done';
+</script>

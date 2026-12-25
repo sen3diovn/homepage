@@ -33,7 +33,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Tektur:wght@600&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo/sen3d-icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Tektur:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="importmap">
     {
@@ -45,6 +46,7 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#top" data-i18n="a11y.skip">Bỏ qua menu</a>
   <header class="site-header">
     <div class="header-inner container">
       <a class="brand" href="index.html#top" aria-label="Sen3D, về đầu trang" data-i18n-aria-label="brand.home">
@@ -53,6 +55,13 @@
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" data-i18n="menu.toggle">Menu</button>
       <nav class="site-nav" id="nav">
+        <a href="index.html#dich-vu" data-i18n="nav.services">Dịch vụ</a>
+        <a href="index.html#sinh-vien" data-i18n="nav.students">Sinh viên</a>
+        <a href="index.html#vat-lieu" data-i18n="nav.materials">Vật liệu</a>
+        <a href="index.html#quy-trinh" data-i18n="nav.process">Quy trình</a>
+        <a href="index.html#chuan-bi" data-i18n="nav.prep">Chuẩn bị file</a>
+        <a href="phu-kien.html#xem-truoc" data-i18n="shop.navLink">Phụ kiện</a>
+        <a href="index.html#lien-he" data-i18n="nav.contact">Liên hệ</a>
         <div class="header-controls">
           <div class="theme-switch" role="group" aria-label="Chọn giao diện" data-i18n-aria-label="theme.group">
             <button type="button" data-theme-choice="light" aria-pressed="false" data-i18n="theme.light">Sáng</button><button type="button" data-theme-choice="dark" aria-pressed="false" data-i18n="theme.dark">Tối</button><button type="button" data-theme-choice="system" aria-pressed="false" data-i18n="theme.system">Hệ thống</button>
@@ -61,19 +70,12 @@
             <button type="button" data-language-choice="vi" aria-pressed="false" aria-label="Tiếng Việt" data-i18n-aria-label="language.vietnamese">VI</button><button type="button" data-language-choice="en" aria-pressed="false" aria-label="English" data-i18n-aria-label="language.english">EN</button>
           </div>
         </div>
-        <a href="index.html#dich-vu" data-i18n="nav.services">Dịch vụ</a>
-        <a href="index.html#sinh-vien" data-i18n="nav.students">Sinh viên</a>
-        <a href="index.html#vat-lieu" data-i18n="nav.materials">Vật liệu</a>
-        <a href="index.html#quy-trinh" data-i18n="nav.process">Quy trình</a>
-        <a href="index.html#chuan-bi" data-i18n="nav.prep">Chuẩn bị file</a>
-        <a href="phu-kien.html" aria-current="page" data-i18n="shop.navLink">Phụ kiện</a>
-        <a href="index.html#lien-he" data-i18n="nav.contact">Liên hệ</a>
         <a class="button button-small" href="index.html#lien-he" data-i18n="cta.quote">Gửi file báo giá</a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
     <section class="hero shop-hero" aria-labelledby="shop-title">
       <div class="hero-inner container">
         <div class="hero-copy">
@@ -281,10 +283,10 @@
       </div>
     </section>
 
-    <section class="preview-workbench" aria-labelledby="preview-title">
+    <section id="xem-truoc" class="preview-workbench" aria-labelledby="preview-title">
       <div class="preview-heading">
         <div>
-          <h1 id="preview-title" data-i18n="preview.title">Xem trước mô hình 3D</h1>
+          <h2 id="preview-title" data-i18n="preview.title">Xem trước mô hình 3D</h2>
           <p data-i18n="preview.intro">Mở STL, OBJ, 3MF hoặc GLB để xoay và kiểm tra mô hình ngay trên trình duyệt.</p>
         </div>
         <a class="preview-help-link" href="index.html#chuan-bi" data-i18n="preview.fileGuide">Hướng dẫn chuẩn bị file</a>
@@ -355,9 +357,9 @@
         <p><span class="todo" data-i18n="todo.company">[CẦN ĐIỀN: tên công ty đăng ký]</span><br><span data-i18n="footer.businessId">Mã số doanh nghiệp:</span> <span class="todo" data-i18n="todo.businessId">[CẦN ĐIỀN: mã số doanh nghiệp]</span></p>
       </div>
       <div class="footer-links">
-        <div><a href="phu-kien.html" aria-current="page" data-i18n="shop.navLink">Phụ kiện</a></div>
-        <div><a href="#" data-todo="[CẦN ĐIỀN: link Chính sách bảo mật]" data-todo-en="[TO FILL: Privacy Policy link]" data-i18n="footer.privacy">Chính sách bảo mật</a><small data-i18n="footer.legalDraft">Phòng Pháp chế soạn</small></div>
-        <div><a href="#" data-todo="[CẦN ĐIỀN: link Điều khoản]" data-todo-en="[TO FILL: Terms link]" data-i18n="footer.terms">Điều khoản</a><small data-i18n="footer.legalDraft">Phòng Pháp chế soạn</small></div>
+        <div><a href="phu-kien.html#xem-truoc" data-i18n="shop.navLink">Phụ kiện</a></div>
+        <div><a href="#" data-todo="[CẦN ĐIỀN: link Chính sách bảo mật]" data-todo-en="[TO FILL: Privacy Policy link]" data-i18n="footer.privacy">Chính sách bảo mật</a></div>
+        <div><a href="#" data-todo="[CẦN ĐIỀN: link Điều khoản]" data-todo-en="[TO FILL: Terms link]" data-i18n="footer.terms">Điều khoản</a></div>
       </div>
       <div>
         <div class="footer-social">

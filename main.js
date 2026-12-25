@@ -1,10 +1,13 @@
 const messages = {
   vi: {
+    'motion.pause': 'Dừng chuyển động',
+    'motion.play': 'Bật chuyển động',
     'shop.brandName': 'Sen3D',
     'shop.socialFacebook': 'Facebook',
     'shop.socialTikTok': 'TikTok',
     'shop.socialYouTube': 'YouTube',
     'shop.navLink': 'Xem trước 3D',
+    'a11y.skip': 'Bỏ qua menu',
     'shop.pageTitle': 'Xem trước file 3D | Sen3D',
     'shop.pageDescription': 'Mở và xem trước mô hình 3D ngay trên trình duyệt. Hỗ trợ STL, OBJ, 3MF và GLB.',
     'shop.ogDescription': 'Xem và xoay mô hình STL, OBJ, 3MF hoặc GLB ngay trên trình duyệt.',
@@ -121,6 +124,8 @@ const messages = {
     'shop.todoReturns': '[CẦN ĐIỀN: chính sách đổi trả]'
   },
   en: {
+    'motion.pause': 'Pause motion',
+    'motion.play': 'Play motion',
     'page.title': '3D Printing in Ho Chi Minh City | Sen3D',
     'page.description': 'Sen3D offers FDM printing for student models and prototypes in Ho Chi Minh City. Send a file for advice and a quote.',
     'page.ogDescription': 'File-based 3D printing for student models, mechanical parts, and prototypes in Ho Chi Minh City.',
@@ -133,19 +138,20 @@ const messages = {
     'language.vietnamese': 'Vietnamese',
     'language.english': 'English',
     'menu.toggle': 'Menu',
+    'a11y.skip': 'Skip to content',
     'nav.services': 'Services',
     'nav.students': 'Students',
     'nav.materials': 'Materials',
     'nav.process': 'Process',
     'nav.prep': 'File guide',
     'shop.navLink': '3D preview',
+    'a11y.skip': 'Skip to content',
     'nav.contact': 'Contact',
     'cta.quote': 'Request a quote',
     'cta.zalo': 'Message on Zalo',
     'hero.location': '3D printing workshop in Ho Chi Minh City',
     'hero.title': '3D printing for projects and prototypes',
     'hero.lead': 'Send a file, choose a material, and get a quote from our Ho Chi Minh City workshop.',
-    'hero.imageAlt': 'Architectural scale model shown as a reference image',
     'hero.caption': 'Reference image; this is not a Sen3D product.',
     'services.title': '3D printing services',
     'services.intro': 'File-based FDM printing for student projects, architecture models, dioramas, and mechanical parts.',
@@ -251,7 +257,6 @@ const messages = {
     'footer.businessId': 'Business registration number:',
     'footer.privacy': 'Privacy policy',
     'footer.terms': 'Terms',
-    'footer.legalDraft': 'To be prepared by legal counsel',
     'footer.copyright': '© Sen3D, Ho Chi Minh City',
     'footer.photoCredit': 'Reference photo:',
     'todo.fileHelpCost': '[TO FILL: file support scope and editing cost]',
@@ -392,6 +397,34 @@ const messages = {
 };
 
 const root = document.documentElement;
+root.classList.add('js-mini');
+const miniModels = document.querySelectorAll('.mini-model');
+if ('IntersectionObserver' in window) {
+  const miniModelObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      observer.unobserve(entry.target);
+    });
+  });
+  miniModels.forEach((model) => miniModelObserver.observe(model));
+} else {
+  miniModels.forEach((model) => model.classList.add('is-in'));
+}
+const backdropHero = document.querySelector('body.has-backdrop .hero');
+if (backdropHero) {
+  let backdropFrame = 0;
+  const updateBackdropFade = () => {
+    backdropFrame = 0;
+    const distance = Math.max(1, backdropHero.offsetHeight * 0.6);
+    root.style.setProperty('--backdrop-fade', String(Math.max(0, Math.min(1, window.scrollY / distance))));
+  };
+  window.addEventListener('scroll', () => {
+    if (!backdropFrame) backdropFrame = window.requestAnimationFrame(updateBackdropFade);
+  }, { passive: true });
+  window.addEventListener('resize', updateBackdropFade, { passive: true });
+  updateBackdropFade();
+}
 const translatedText = [...document.querySelectorAll('[data-i18n]')];
 const originalText = new Map(translatedText.map((element) => [element, element.textContent]));
 const translatedContent = [...document.querySelectorAll('[data-i18n-content]')];
@@ -434,6 +467,7 @@ function applyLanguage(language) {
   document.querySelectorAll('[data-language-choice]').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.languageChoice === selectedLanguage));
   });
+  document.dispatchEvent(new Event('sen3d:languagechange'));
 }
 
 applyLanguage(root.dataset.language);
@@ -473,12 +507,37 @@ if (toggle && nav) {
     toggle.setAttribute('aria-expanded', String(!open));
     nav.classList.toggle('open', !open);
   });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
   nav.addEventListener('click', (event) => {
     if (event.target.closest('a')) {
       nav.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
     }
   });
+}
+
+
+const sectionLinks = [...document.querySelectorAll('.site-nav a[href^="#"]:not(.button)')].filter((link) => document.querySelector(link.getAttribute('href')));
+if (sectionLinks.length && 'IntersectionObserver' in window) {
+  const inView = new Set();
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) inView.add(entry.target.id);
+      else inView.delete(entry.target.id);
+    });
+    const id = [...inView].at(-1);
+    sectionLinks.forEach((link) => {
+      if (id && link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-40% 0px -40% 0px', threshold: 0 });
+  sectionLinks.forEach((link) => sectionObserver.observe(document.querySelector(link.getAttribute('href'))));
 }
 
 document.querySelectorAll('[data-todo]').forEach((link) => {
